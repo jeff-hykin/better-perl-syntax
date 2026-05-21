@@ -322,7 +322,6 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
             :control_flow,
             :function_definition,
             :storage_declares,
-            :function_call,
             :label,
             :numbers,
             :inline_regex,
@@ -398,6 +397,8 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
             :anon_pattern_63,
             :anon_pattern_64,
             :anon_pattern_65,
+            # has to come after the keywords and builtins above, because it matches any word before a "("
+            :function_call,
             :anon_pattern_66,
             :anon_pattern_67,
             

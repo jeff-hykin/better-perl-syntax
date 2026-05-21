@@ -335,10 +335,10 @@
     - punctuation.section.arguments
 - source: length
   scopes:
-    - entity.name.function.call
+    - support.function
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: $
   scopesBegin:
     - variable.other.readwrite.global
@@ -348,10 +348,10 @@
   scopesEnd:
     - variable.other.readwrite.global
 - source: )
-  scopesBegin:
-    - punctuation.section.arguments
+  scopes:
+    - punctuation.section.parens
 - source: )
-  scopesEnd:
+  scopes:
     - punctuation.section.arguments
 - source: ;
   scopes:
