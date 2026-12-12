@@ -521,6 +521,11 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                 match: @tokens.that(:areArithmeticOperators, not(:areAssignmentOperators), not(:areOperatorAliases)),
                 tag_as: "keyword.operator.arithmetic",
             ),
+            # x is not in tokens.rb, because those operators also match inside words, and "prefix" or { x => 1 } are no repetition
+            Pattern.new(
+                match: /(?<!->)\bx(?=\d|\b)(?!\s*(?:=>|\}))/,
+                tag_as: "keyword.operator.arithmetic",
+            ),
             Pattern.new(
                 match: @tokens.that(:areBitwiseOperators, not(:areAssignmentOperators), not(:areOperatorAliases)),
                 tag_as: "keyword.operator.bitwise",

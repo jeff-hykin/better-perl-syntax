@@ -242,6 +242,7 @@ tokens = [
     { representation: "||",   areOperators: true, areLogicalOperators: true },
     { representation: "or",   areOperators: true, areLogicalOperators: true, areOperatorAliases: true },
     { representation: "//",   areOperators: true, areLogicalOperators: true },
+    { representation: "!",    areOperators: true, areLogicalOperators: true },
     # bitwise,
     { representation: "<<=",  areOperators: true, areBitwiseOperators: true, areAssignmentOperators: true },
     { representation: ">>=",  areOperators: true, areBitwiseOperators: true, areAssignmentOperators: true },

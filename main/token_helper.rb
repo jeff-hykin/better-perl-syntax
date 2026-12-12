@@ -36,9 +36,9 @@ class TokenHelper
             end
             output
         end
-        # sort from longest to shortest
-        matches.sort do |token1, token2|
-            token2[:representation].length - token1[:representation].length
+        # sort from longest to shortest, and keep the listed order for equal lengths, because sort alone orders those differently per platform
+        matches.sort_by.with_index do |token, index|
+            [-token[:representation].length, index]
         end
     end
 
