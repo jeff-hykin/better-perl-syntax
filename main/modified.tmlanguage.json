@@ -2046,6 +2046,9 @@
 				},
 				{
 					"include": "#variable"
+				},
+				{
+					"include": "#hash_variable"
 				}
 			]
 		},
@@ -2487,8 +2490,17 @@
 							"name": "punctuation.definition.variable.perl"
 						}
 					},
-					"match": "([\\$\\@\\%](#)?)([a-zA-Zx7f-xff\\$]|::)([a-zA-Z0-9_x7f-xff\\$]|::)*\\b",
+					"match": "(\\$)([a-zA-Zx7f-xff\\$]|_(?=\\w)|::)([a-zA-Z0-9_x7f-xff\\$]|::)*\\b",
 					"name": "variable.other.readwrite.global.perl"
+				},
+				{
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.variable.perl"
+						}
+					},
+					"match": "(\\@|\\$#)([a-zA-Zx7f-xff\\$]|_(?=\\w)|::)([a-zA-Z0-9_x7f-xff\\$]|::)*\\b",
+					"name": "variable.other.readwrite.global.array.perl"
 				},
 				{
 					"captures": {
@@ -2499,7 +2511,7 @@
 							"name": "punctuation.definition.variable.perl"
 						}
 					},
-					"match": "(\\$\\{)(?:[a-zA-Zx7f-xff\\$]|::)(?:[a-zA-Z0-9_x7f-xff\\$]|::)*(\\})",
+					"match": "(\\$\\{)(?:[a-zA-Z_x7f-xff\\$]|::)(?:[a-zA-Z0-9_x7f-xff\\$]|::)*(\\})",
 					"name": "variable.other.readwrite.global.perl"
 				},
 				{
@@ -2508,8 +2520,66 @@
 							"name": "punctuation.definition.variable.perl"
 						}
 					},
-					"match": "([\\$\\@\\%](#)?)[0-9_]\\b",
+					"match": "([\\$\\@](#)?)[0-9_]\\b",
 					"name": "variable.other.readwrite.global.special.perl"
+				},
+				{
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.variable.perl"
+						}
+					},
+					"match": "(\\$)(?=\\{)",
+					"name": "variable.other.readwrite.global.perl"
+				},
+				{
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.variable.perl"
+						}
+					},
+					"match": "(\\@|\\$#)(?=\\{)",
+					"name": "variable.other.readwrite.global.array.perl"
+				}
+			]
+		},
+		"hash_variable": {
+			"patterns": [
+				{
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.variable.perl"
+						}
+					},
+					"match": "(%)([a-zA-Zx7f-xff\\$]|_(?=\\w)|::)([a-zA-Z0-9_x7f-xff\\$]|::)*\\b",
+					"name": "variable.other.readwrite.global.hash.perl"
+				},
+				{
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.variable.perl"
+						}
+					},
+					"match": "(%)(?:[+\\-!](?![\\w$@%&(\\[{\\\\.])|\\^[A-Z]\\b)",
+					"name": "variable.other.readwrite.global.hash.perl"
+				},
+				{
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.variable.perl"
+						}
+					},
+					"match": "(%)_\\b",
+					"name": "variable.other.readwrite.global.special.perl"
+				},
+				{
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.variable.perl"
+						}
+					},
+					"match": "(%)(?=\\{)",
+					"name": "variable.other.readwrite.global.hash.perl"
 				}
 			]
 		},

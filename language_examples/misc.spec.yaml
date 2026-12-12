@@ -672,15 +672,7 @@
 - source: \n
   scopes:
     - constant.character.escape
-- source: 'Status: '
-- source: '%'
-  scopesBegin:
-    - variable.other.readwrite.global
-  scopes:
-    - punctuation.definition.variable
-- source: s
-  scopesEnd:
-    - variable.other.readwrite.global
+- source: 'Status: %s'
 - source: \n
   scopes:
     - constant.character.escape
@@ -688,14 +680,7 @@
 - source: \n
   scopes:
     - constant.character.escape
-- source: '%'
-  scopesBegin:
-    - variable.other.readwrite.global
-  scopes:
-    - punctuation.definition.variable
-- source: s
-  scopesEnd:
-    - variable.other.readwrite.global
+- source: '%s'
 - source: \n
   scopesBegin:
     - constant.character.escape
@@ -706,14 +691,7 @@
 - source: \n
   scopes:
     - constant.character.escape
-- source: '%'
-  scopesBegin:
-    - variable.other.readwrite.global
-  scopes:
-    - punctuation.definition.variable
-- source: s
-  scopesEnd:
-    - variable.other.readwrite.global
+- source: '%s'
 - source: \n
   scopes:
     - constant.character.escape

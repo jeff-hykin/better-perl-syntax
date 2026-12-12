@@ -188,6 +188,8 @@ variable.language.special.caret.perl
 variable.other.pod.perl
 variable.other.predefined.perl
 variable.other.predefined.program-name.perl
+variable.other.readwrite.global.array.perl
+variable.other.readwrite.global.hash.perl
 variable.other.readwrite.global.perl
 variable.other.readwrite.global.special.perl
 variable.other.readwrite.list-separator.perl

@@ -328,8 +328,12 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
             :keyword_operators,
             :line_comment,
             :block_comment,
+            # has to come before the variables, because it looks at the one in front of the "%"
+            :modulus,
             :variable,
-            
+            # not part of :variable, because strings and regexes include that, and hashes don't interpolate
+            :hash_variable,
+
             # all the originals from "modified.tmLanguage.json"
             :anon_pattern_1,
             :anon_pattern_2,
@@ -490,6 +494,18 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                 tag_as: "keyword.operator.alias.$match",
             ),
         ]
+        # leaves a "%" after a "}" to :hash_variable, because "map { ... } %$hash" is far more common than "$hash{key} %$number"
+        grammar[:modulus] = Pattern.new(
+            Pattern.new(
+                match: /[$@][\w:$#]*\w/,
+                includes: [ :variable ],
+            ).or(
+                lookBehindFor(/[)\]]/)
+            )
+        ).then(/\s*/).then(
+            match: /%(?!=)/,
+            tag_as: "keyword.operator.arithmetic",
+        )
         grammar[:operators] = [
             PatternRange.new(
                 tag_content_as: "meta.readline.perl", # this ".perl" is a workaround for a bug in ruby_grammar_builder
@@ -625,7 +641,8 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                         tag_as: "punctuation.section.block.function.special",
                     ),
                     includes: [
-                        :variable
+                        :variable,
+                        :hash_variable,
                     ]
                 ),
             ]
