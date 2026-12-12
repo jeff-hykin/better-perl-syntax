@@ -29,5 +29,15 @@ my @keys = keys %$hash_ref;
 push @Foo::Bar::list, %Foo::Bar::map;
 print "$ENV{PATH} @ARGV\n" if %ENV and @INC;
 
+# names that start with an underscore
+my ( $_private, @_queue, %_cache ) = @_;
+print "$_private ${_private} $_queue[0] @_queue\n" if $#_queue > $_ and %$_private;
+
+# punctuation hashes, and a modulus in front of a sign
+local %^H;
+my %named = ( %+, map { $_ => $-{$_} } keys %- );
+my @errors = grep { $!{$_} } keys %!;
+my $signed = $scalar %-3 + $scalar %+$element;
+
 # scalars and arrays interpolate
 print "$scalar @array\n";

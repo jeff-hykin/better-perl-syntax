@@ -503,7 +503,7 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                 lookBehindFor(/[)\]]/)
             )
         ).then(/\s*/).then(
-            match: /%(?=[\w:$\{])/,
+            match: /%(?!=)/,
             tag_as: "keyword.operator.arithmetic",
         )
         grammar[:operators] = [
