@@ -1,0 +1,505 @@
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' Ranges of numbers, and versions.'
+  scopesEnd:
+    - comment.line.number-sign
+- source: for
+  scopes:
+    - keyword.control.for
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: i
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: (
+  scopes:
+    - punctuation.section.parens.control
+- source: '1'
+  scopesBegin:
+    - meta.control.evaluation
+  scopes:
+    - constant.numeric.decimal
+- source: ..
+  scopes:
+    - keyword.operator
+- source: '10'
+  scopes:
+    - constant.numeric.decimal
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '0'
+  scopes:
+    - constant.numeric.decimal
+- source: ..
+  scopes:
+    - keyword.operator
+- source: $#
+  scopesBegin:
+    - variable.other.readwrite.global.array
+  scopes:
+    - punctuation.definition.variable
+- source: list
+  scopesEnd:
+    - variable.other.readwrite.global.array
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ..
+  scopes:
+    - keyword.operator
+- source: '3'
+  scopes:
+    - constant.numeric.decimal
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '0'
+  scopes:
+    - constant.numeric.decimal
+- source: ..
+  scopes:
+    - keyword.operator
+- source: LIMIT
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ...
+  scopes:
+    - keyword.operator
+- source: '5'
+  scopes:
+    - constant.numeric.decimal
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: x
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: ..
+  scopes:
+    - keyword.operator
+- source: '2'
+  scopes:
+    - constant.numeric.decimal
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - constant.numeric.decimal.point
+- source: '5'
+  scopes:
+    - constant.numeric.decimal
+- source: ..
+  scopes:
+    - keyword.operator
+- source: '2'
+  scopes:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - constant.numeric.decimal.point
+- source: '5'
+  scopes:
+    - constant.numeric.decimal
+  scopesEnd:
+    - meta.control.evaluation
+- source: )
+  scopes:
+    - punctuation.section.parens.control
+- source: '{'
+  scopes:
+    - punctuation.section.block.control
+- source: print
+  scopesBegin:
+    - meta.control.body
+  scopes:
+    - support.function
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: i
+  scopesEnd:
+    - meta.control.body
+    - variable.other.readwrite.global
+- source: '}'
+  scopes:
+    - punctuation.section.block.control
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: number
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - constant.numeric.decimal.point
+- source: '5'
+  scopes:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - keyword.operator
+- source: .
+  scopes:
+    - constant.numeric.decimal.point
+- source: '5'
+  scopes:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - keyword.operator
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - constant.numeric.decimal.point
+- source: e
+  scopes:
+    - keyword.other.unit.exponent.decimal
+- source: '3'
+  scopes:
+    - constant.numeric.exponent.decimal
+- source: .
+  scopes:
+    - keyword.operator
+- source: '1'
+  scopesBegin:
+    - constant.numeric.decimal
+- source: _
+  scopes:
+    - punctuation.separator.constant.numeric
+- source: '000'
+  scopesEnd:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - constant.numeric.decimal.point
+- source: '25'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: small
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopesBegin:
+    - constant.numeric.decimal
+- source: _
+  scopes:
+    - punctuation.separator.constant.numeric
+- source: '000'
+  scopesEnd:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - constant.numeric.decimal.point
+- source: '5'
+  scopes:
+    - constant.numeric.decimal
+- source: e
+  scopes:
+    - keyword.other.unit.exponent.decimal
+- source: '-'
+  scopes:
+    - keyword.operator.minus.exponent.decimal
+- source: '3'
+  scopes:
+    - constant.numeric.exponent.decimal
+- source: +
+  scopes:
+    - keyword.operator.arithmetic
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: e
+  scopes:
+    - keyword.other.unit.exponent.decimal
+- source: +
+  scopes:
+    - keyword.operator.plus.exponent.decimal
+- source: '3'
+  scopes:
+    - constant.numeric.exponent.decimal
+- source: +
+  scopes:
+    - keyword.operator.arithmetic
+- source: 0x
+  scopes:
+    - keyword.other.unit.hexadecimal
+- source: '1'
+  scopes:
+    - constant.numeric.hexadecimal
+- source: p
+  scopes:
+    - keyword.other.unit.exponent.hexadecimal
+- source: '-'
+  scopes:
+    - keyword.operator.minus.exponent.hexadecimal
+- source: '3'
+  scopes:
+    - constant.numeric.exponent.hexadecimal
+- source: '-'
+  scopes:
+    - keyword.operator.arithmetic
+- source: '2'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: mode
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: 0o
+  scopes:
+    - keyword.other.unit.octal
+- source: '755'
+  scopes:
+    - constant.numeric.octal
+- source: +
+  scopes:
+    - keyword.operator.arithmetic
+- source: 0O
+  scopes:
+    - keyword.other.unit.octal
+- source: '17'
+  scopes:
+    - constant.numeric.octal
+- source: +
+  scopes:
+    - keyword.operator.arithmetic
+- source: '0'
+  scopes:
+    - keyword.other.unit.octal
+- source: '755'
+  scopes:
+    - constant.numeric.octal
+- source: +
+  scopes:
+    - keyword.operator.arithmetic
+- source: 0b
+  scopes:
+    - keyword.other.unit.binary
+- source: '1010'
+  scopes:
+    - constant.numeric.binary
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: use
+  scopesBegin:
+    - meta.import
+  scopes:
+    - keyword.other.use
+- source: v5.36
+  scopes:
+    - constant.numeric.version
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: use
+  scopes:
+    - keyword.other.use
+- source: '5.010_001'
+  scopes:
+    - constant.numeric.version
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+  scopesEnd:
+    - meta.import
+- source: 'no'
+  scopes:
+    - support.function
+- source: '5'
+  scopes:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - constant.numeric.decimal.point
+- source: '042'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: use
+  scopesBegin:
+    - meta.import
+  scopes:
+    - keyword.other.use
+- source: Foo
+  scopes:
+    - entity.name.package
+- source: '::'
+  scopes:
+    - punctuation.separator.resolution
+- source: Bar
+  scopes:
+    - entity.name.package
+- source: v1.2.3
+  scopes:
+    - constant.numeric.version
+- source: qw(
+  scopesBegin:
+    - string.quoted.other.q-paren
+  scopes:
+    - punctuation.definition.string.begin
+- source: ' first '
+- source: )
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-paren
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+  scopesEnd:
+    - meta.import
+- source: die
+  scopes:
+    - keyword.control
+- source: '"'
+  scopesBegin:
+    - string.quoted.double
+  scopes:
+    - punctuation.definition.string.begin
+- source: too old
+- source: '"'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.double
+- source: if
+  scopes:
+    - keyword.control
+- source: $^V
+  scopes:
+    - variable.language.special.caret
+- source: lt
+  scopes:
+    - keyword.operator.alias.lt
+- source: v5.21.7
+  scopes:
+    - constant.numeric.version
+- source: or
+  scopes:
+    - keyword.operator.alias.or
+- source: $
+  scopesBegin:
+    - variable.other.predefined
+  scopes:
+    - punctuation.definition.variable
+- source: ']'
+  scopesEnd:
+    - variable.other.predefined
+- source: <
+  scopes:
+    - keyword.operator.comparison
+- source: '5'
+  scopes:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - constant.numeric.decimal.point
+- source: '010'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: '%'
+  scopesBegin:
+    - variable.other.readwrite.global.hash
+  scopes:
+    - punctuation.definition.variable
+- source: versions
+  scopesEnd:
+    - variable.other.readwrite.global.hash
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: (
+  scopes:
+    - punctuation.section.parens
+- source: v1
+  scopes:
+    - constant.other.key
+- source: '=>'
+  scopes:
+    - keyword.operator.comparison
+- source: v1.2
+  scopes:
+    - constant.numeric.version
+- source: )
+  scopes:
+    - punctuation.section.parens
+- source: ;
+  scopes:
+    - punctuation.terminator.statement

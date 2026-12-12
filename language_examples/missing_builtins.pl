@@ -1,0 +1,10 @@
+my $size = abs($offset);
+accept(my $client, $server) or die;
+alarm 10;
+lock($shared);
+print prototype("CORE::push");
+my $line = readline($fh);
+my $output = readpipe("ls");
+sysseek($fh, 0, 0);
+print "same" if fc($one) eq fc $two;
+evalbytes $code;

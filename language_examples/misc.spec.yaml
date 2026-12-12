@@ -45,12 +45,11 @@
 - source: FindBin
   scopes:
     - entity.name.package
-- source: qw
+- source: qw(
+  scopesBegin:
+    - string.quoted.other.q-paren
   scopes:
-    - entity.name.function.special
-- source: (
-  scopes:
-    - punctuation.section.block.function.special
+    - punctuation.definition.string.begin
 - source: $
   scopesBegin:
     - variable.other.readwrite.global
@@ -61,7 +60,9 @@
     - variable.other.readwrite.global
 - source: )
   scopes:
-    - punctuation.section.block.function.special
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-paren
 - source: ;
   scopes:
     - punctuation.terminator.statement
@@ -108,10 +109,10 @@
     - punctuation.terminator.statement
 - source: open
   scopes:
-    - entity.name.function.call
+    - support.function
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: my
   scopes:
     - storage.modifier.my
@@ -169,7 +170,7 @@
     - string.quoted.double
 - source: )
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: or
   scopes:
     - keyword.operator.alias.or
@@ -257,23 +258,24 @@
   scopes:
     - keyword.operator.assignment
 - source: <
+  scopesBegin:
+    - meta.readline
   scopes:
     - punctuation.separator.readline
 - source: $
   scopesBegin:
-    - meta.readline
     - variable.other.readwrite.global
   scopes:
     - punctuation.definition.variable
 - source: fh
   scopesEnd:
-    - meta.readline
     - variable.other.readwrite.global
 - source: '>'
   scopes:
     - punctuation.separator.readline
   scopesEnd:
     - meta.control.evaluation
+    - meta.readline
 - source: )
   scopes:
     - punctuation.section.parens.control
@@ -433,23 +435,22 @@
   scopes:
     - keyword.operator.comparison
 - source: /
-  scopes:
-    - punctuation.section.regexp
-- source: .
   scopesBegin:
     - string.regexp
+  scopes:
+    - punctuation.definition.string
+- source: .
   scopes:
     - constant.character.character-class.regexp
 - source: +
   scopes:
     - keyword.operator.quantifier.regexp
-  scopesEnd:
-    - string.regexp
 - source: /
   scopes:
-    - punctuation.section.regexp
+    - punctuation.definition.string
   scopesEnd:
     - meta.control.evaluation
+    - string.regexp
 - source: )
   scopes:
     - punctuation.section.parens.control
@@ -514,6 +515,8 @@
   scopes:
     - punctuation.separator.resolution
 - source: Simple
+  scopes:
+    - entity.name.package
 - source: ;
   scopes:
     - punctuation.terminator.statement
@@ -526,16 +529,19 @@
 - source: '::'
   scopes:
     - punctuation.separator.resolution
-- source: 'UserAgent '
-- source: qw
+- source: UserAgent
   scopes:
-    - entity.name.function.special
-- source: (
+    - entity.name.package
+- source: qw(
   scopesBegin:
-    - punctuation.section.block.function.special
+    - string.quoted.other.q-paren
+  scopes:
+    - punctuation.definition.string.begin
 - source: )
+  scopes:
+    - punctuation.definition.string.end
   scopesEnd:
-    - punctuation.section.block.function.special
+    - string.quoted.other.q-paren
 - source: ;
   scopes:
     - punctuation.terminator.statement
@@ -659,10 +665,10 @@
   scopesBegin:
     - meta.control.body
   scopes:
-    - entity.name.function.call
+    - support.function
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: '"'
   scopesBegin:
     - string.quoted.double
@@ -672,15 +678,7 @@
 - source: \n
   scopes:
     - constant.character.escape
-- source: 'Status: '
-- source: '%'
-  scopesBegin:
-    - variable.other.readwrite.global
-  scopes:
-    - punctuation.definition.variable
-- source: s
-  scopesEnd:
-    - variable.other.readwrite.global
+- source: 'Status: %s'
 - source: \n
   scopes:
     - constant.character.escape
@@ -688,14 +686,7 @@
 - source: \n
   scopes:
     - constant.character.escape
-- source: '%'
-  scopesBegin:
-    - variable.other.readwrite.global
-  scopes:
-    - punctuation.definition.variable
-- source: s
-  scopesEnd:
-    - variable.other.readwrite.global
+- source: '%s'
 - source: \n
   scopesBegin:
     - constant.character.escape
@@ -706,14 +697,7 @@
 - source: \n
   scopes:
     - constant.character.escape
-- source: '%'
-  scopesBegin:
-    - variable.other.readwrite.global
-  scopes:
-    - punctuation.definition.variable
-- source: s
-  scopesEnd:
-    - variable.other.readwrite.global
+- source: '%s'
 - source: \n
   scopes:
     - constant.character.escape
@@ -769,7 +753,7 @@
 - source: as_string
 - source: )
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
   scopesEnd:
     - meta.control.body
 - source: '}'
