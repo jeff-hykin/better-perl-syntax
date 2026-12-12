@@ -2708,7 +2708,7 @@
             }
           },
           "match": "(%)([a-zA-Zx7f-xff\\$]|::)([a-zA-Z0-9_x7f-xff\\$]|::)*\\b",
-          "name": "variable.other.readwrite.global.perl"
+          "name": "variable.other.readwrite.global.hash.perl"
         },
         {
           "captures": {
@@ -2726,7 +2726,7 @@
             }
           },
           "match": "(%)(?=\\{)",
-          "name": "variable.other.readwrite.global.perl"
+          "name": "variable.other.readwrite.global.hash.perl"
         }
       ]
     },
@@ -3787,8 +3787,17 @@
               "name": "punctuation.definition.variable.perl"
             }
           },
-          "match": "([\\$\\@](#)?)([a-zA-Zx7f-xff\\$]|::)([a-zA-Z0-9_x7f-xff\\$]|::)*\\b",
+          "match": "(\\$)([a-zA-Zx7f-xff\\$]|::)([a-zA-Z0-9_x7f-xff\\$]|::)*\\b",
           "name": "variable.other.readwrite.global.perl"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.perl"
+            }
+          },
+          "match": "(\\@|\\$#)([a-zA-Zx7f-xff\\$]|::)([a-zA-Z0-9_x7f-xff\\$]|::)*\\b",
+          "name": "variable.other.readwrite.global.array.perl"
         },
         {
           "captures": {
@@ -3817,8 +3826,17 @@
               "name": "punctuation.definition.variable.perl"
             }
           },
-          "match": "(\\$#?|\\@)(?=\\{)",
+          "match": "(\\$)(?=\\{)",
           "name": "variable.other.readwrite.global.perl"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.perl"
+            }
+          },
+          "match": "(\\@|\\$#)(?=\\{)",
+          "name": "variable.other.readwrite.global.array.perl"
         }
       ]
     },

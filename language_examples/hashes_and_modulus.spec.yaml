@@ -44,16 +44,24 @@
   scopes:
     - punctuation.definition.variable
 - source: VERSION
+  scopesEnd:
+    - variable.other.readwrite.global
 - source: '%'
+  scopesBegin:
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: Registry
+  scopesEnd:
+    - variable.other.readwrite.global.hash
 - source: '@'
+  scopesBegin:
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: List
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: )
   scopes:
     - punctuation.section.block.function.special
@@ -92,12 +100,12 @@
     - punctuation.separator.comma
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: list
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: )
   scopes:
     - punctuation.section.parens
@@ -133,12 +141,12 @@
     - storage.modifier.my
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: hash
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: '='
   scopes:
     - keyword.operator.assignment
@@ -542,12 +550,12 @@
     - storage.modifier.my
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: keys
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: '='
   scopes:
     - keyword.operator.assignment
@@ -559,12 +567,12 @@
     - support.function
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: hash
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: ','
   scopes:
     - punctuation.separator.comma
@@ -573,12 +581,12 @@
     - support.function
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: $hash_ref
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: ','
   scopes:
     - punctuation.separator.comma
@@ -604,12 +612,12 @@
     - storage.modifier.my
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: pairs
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: '='
   scopes:
     - keyword.operator.assignment
@@ -632,12 +640,12 @@
     - punctuation.section.curly-brackets
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: hash
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: ;
   scopes:
     - punctuation.terminator.statement
@@ -646,12 +654,12 @@
     - storage.modifier.my
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: merged
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: '='
   scopes:
     - keyword.operator.assignment
@@ -660,29 +668,29 @@
     - punctuation.section.parens
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: hash
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: ','
   scopes:
     - punctuation.separator.comma
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: $hash_ref
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: ','
   scopes:
     - punctuation.separator.comma
 - source: '%'
   scopes:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
     - punctuation.definition.variable
 - source: '{'
   scopes:
@@ -729,18 +737,18 @@
     - storage.modifier.my
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: items
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: '='
   scopes:
     - keyword.operator.assignment
 - source: '@'
   scopes:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
     - punctuation.definition.variable
 - source: '{'
   scopes:
@@ -874,12 +882,12 @@
     - storage.modifier.my
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: names
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: '='
   scopes:
     - keyword.operator.assignment
@@ -914,7 +922,7 @@
     - punctuation.section.curly-brackets
 - source: '%'
   scopes:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
     - punctuation.definition.variable
 - source: '{'
   scopes:
@@ -972,12 +980,12 @@
     - punctuation.separator.comma
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: list
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: ;
   scopes:
     - punctuation.terminator.statement
@@ -1000,17 +1008,17 @@
 - source: ' %hash '
 - source: '@'
   scopes:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
     - punctuation.definition.variable
 - source: '{[ scalar '
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: list
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: ' ]}'
 - source: \n
   scopes:
@@ -1056,12 +1064,12 @@
 - source: ' and '
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: list
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: ' don''t'
   scopesEnd:
     - string.unquoted.heredoc.doublequote

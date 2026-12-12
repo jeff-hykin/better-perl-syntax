@@ -198,12 +198,12 @@
     - storage.modifier.my
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: parms
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: '='
   scopes:
     - keyword.operator.assignment
@@ -227,13 +227,13 @@
 - source: '@'
   scopesBegin:
     - meta.control.evaluation
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: parms
   scopesEnd:
     - meta.control.evaluation
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: )
   scopes:
     - punctuation.section.parens.control
@@ -272,12 +272,12 @@
 - source: ' ? '
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: parms
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: ' : '
 - source: $
   scopesBegin:
@@ -850,12 +850,12 @@
     - punctuation.separator.comma
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: c
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: )
   scopes:
     - punctuation.section.parameters
@@ -1097,12 +1097,12 @@
     - punctuation.separator.comma
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: inputs
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: )
   scopes:
     - punctuation.section.parameters
@@ -1173,12 +1173,12 @@
     - support.function
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: inputs
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: ;
   scopes:
     - punctuation.terminator.statement
