@@ -316,11 +316,12 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
 #
 #
     grammar[:$initial_context] = [
+            # has to come first, because a method can have the name of any keyword, builtin or quote-like operator
+            :method_call,
             :using_statement,
             :control_flow,
             :function_definition,
             :storage_declares,
-            :function_call,
             :label,
             :numbers,
             :inline_regex,
@@ -396,6 +397,8 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
             :anon_pattern_63,
             :anon_pattern_64,
             :anon_pattern_65,
+            # has to come after the keywords and builtins above, because it matches any word before a "("
+            :function_call,
             :anon_pattern_66,
             :anon_pattern_67,
             
@@ -720,7 +723,29 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
             ),
             includes: [ :$initial_context ]
         )
-    # 
+        # starts at the arrow, because the rules for quote-like operators would otherwise take "->q" first
+        arrow_and_package = Pattern.new(
+            match: /->/,
+            tag_as: "keyword.operator.comparison", # the same as for other arrows
+        ).then(/\s*(?:[a-zA-Z_][a-zA-Z0-9_]*::)*/)
+        grammar[:method_call] = [
+            PatternRange.new(
+                start_pattern: arrow_and_package.then(
+                    match: part_of_a_variable,
+                    tag_as: "entity.name.function.call",
+                ).then(/\s*/).then(
+                    match: /\(/,
+                    tag_as: "punctuation.section.arguments",
+                ),
+                end_pattern: Pattern.new(
+                    match: /\)/,
+                    tag_as: "punctuation.section.arguments",
+                ),
+                includes: [ :$initial_context ]
+            ),
+            arrow_and_package.then(part_of_a_variable),
+        ]
+    #
     # Labels
     # 
         grammar[:label] = Pattern.new(

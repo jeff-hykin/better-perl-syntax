@@ -13,6 +13,9 @@
   ],
   "patterns": [
     {
+      "include": "#method_call"
+    },
+    {
       "include": "#using_statement"
     },
     {
@@ -23,9 +26,6 @@
     },
     {
       "include": "#storage_declares"
-    },
-    {
-      "include": "#function_call"
     },
     {
       "include": "#label"
@@ -245,6 +245,9 @@
     },
     {
       "include": "#anon_pattern_65"
+    },
+    {
+      "include": "#function_call"
     },
     {
       "include": "#anon_pattern_66"
@@ -2809,6 +2812,43 @@
               "name": "comment.line.number-sign.perl"
             }
           ]
+        }
+      ]
+    },
+    "method_call": {
+      "patterns": [
+        {
+          "begin": "(->)(?:\\s*(?:[a-zA-Z_][a-zA-Z0-9_]*::)*)([a-zA-Z_][a-zA-Z0-9_]*)(?:\\s*)(\\()",
+          "end": "\\)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.comparison.perl"
+            },
+            "2": {
+              "name": "entity.name.function.call.perl"
+            },
+            "3": {
+              "name": "punctuation.section.arguments.perl"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.arguments.perl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "match": "(->)(?:\\s*(?:[a-zA-Z_][a-zA-Z0-9_]*::)*)(?:[a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.comparison.perl"
+            }
+          }
         }
       ]
     },
