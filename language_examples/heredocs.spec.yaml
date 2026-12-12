@@ -1,0 +1,1022 @@
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' Heredocs, whose text starts on the line after the marker, while the rest of the marker''s line is still code.'
+  scopesEnd:
+    - comment.line.number-sign
+- source: print_text
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopes:
+    - punctuation.section.arguments
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+  scopes:
+    - punctuation.definition.heredoc
+- source: '"END"'
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: )
+  scopes:
+    - punctuation.section.arguments
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: 'text with '
+  scopesBegin:
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: variable
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: ' and "quotes"'
+  scopesEnd:
+    - string.unquoted.heredoc
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: after_parentheses
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: '%'
+  scopesBegin:
+    - variable.other.readwrite.global.hash
+  scopes:
+    - punctuation.definition.variable
+- source: texts
+  scopesEnd:
+    - variable.other.readwrite.global.hash
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: (
+  scopes:
+    - punctuation.section.parens
+- source: first
+  scopes:
+    - constant.other.key
+- source: '=>'
+  scopes:
+    - keyword.operator.comparison
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.quote
+  scopes:
+    - punctuation.definition.heredoc
+- source: '''END'''
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.quote
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: text without $variable
+  scopes:
+    - string.unquoted.heredoc.quote
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: second
+  scopes:
+    - constant.other.key
+- source: '=>'
+  scopes:
+    - keyword.operator.comparison
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+  scopes:
+    - punctuation.definition.heredoc
+- source: END
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: .
+  scopes:
+    - keyword.operator
+- source: '"'
+  scopesBegin:
+    - string.quoted.double
+  scopes:
+    - punctuation.definition.string.begin
+- source: more
+- source: '"'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.double
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' a comment'
+  scopesEnd:
+    - comment.line.number-sign
+- source: 'text with '
+  scopesBegin:
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: variable
+  scopesEnd:
+    - string.unquoted.heredoc
+    - variable.other.readwrite.global
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: third
+  scopes:
+    - constant.other.key
+- source: '=>'
+  scopes:
+    - keyword.operator.comparison
+- source: '3'
+  scopes:
+    - constant.numeric.decimal
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: )
+  scopes:
+    - punctuation.section.parens
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: print
+  scopes:
+    - support.function
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: handle
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+  scopes:
+    - punctuation.definition.heredoc
+- source: END
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: if
+  scopes:
+    - keyword.control
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: texts
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '{'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: first
+  scopes:
+    - constant.other.key
+- source: '}'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: '  END is only at the start of a line'
+  scopes:
+    - string.unquoted.heredoc
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: sub
+  scopes:
+    - storage.type.sub
+- source: usage
+  scopes:
+    - entity.name.function.definition
+- source: '{'
+  scopes:
+    - punctuation.section.block.function
+- source: return
+  scopes:
+    - keyword.control
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.quote
+  scopes:
+    - punctuation.definition.heredoc
+- source: ''''''
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.quote
+- source: '}'
+  scopes:
+    - punctuation.section.block.function
+- source: ends at an empty line
+  scopes:
+    - string.unquoted.heredoc.quote
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: indented
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: lc
+  scopes:
+    - support.function
+- source: (
+  scopes:
+    - punctuation.section.parens
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+  scopes:
+    - punctuation.definition.heredoc
+- source: ~END
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: )
+  scopes:
+    - punctuation.section.parens
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: '    text with '
+  scopesBegin:
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: variable
+  scopesEnd:
+    - string.unquoted.heredoc
+    - variable.other.readwrite.global
+- source: '    END'
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: literal
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '['
+  scopes:
+    - punctuation.section.square-brackets
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.quote
+  scopes:
+    - punctuation.definition.heredoc
+- source: \END
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.quote
+- source: ']'
+  scopes:
+    - punctuation.section.square-brackets
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: text without $variable
+  scopes:
+    - string.unquoted.heredoc.quote
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: output
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: trim
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopes:
+    - punctuation.section.arguments
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.backtick
+  scopes:
+    - punctuation.definition.heredoc
+- source: '`END`'
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.backtick
+- source: )
+  scopes:
+    - punctuation.section.arguments
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: 'ls '
+  scopesBegin:
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: directory
+  scopesEnd:
+    - string.unquoted.heredoc
+    - variable.other.readwrite.global
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: query
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: database
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '->'
+  scopes:
+    - keyword.operator.comparison
+- source: prepare
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopes:
+    - punctuation.section.arguments
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+  scopes:
+    - punctuation.definition.heredoc
+- source: '"SQL"'
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+- source: )
+  scopes:
+    - punctuation.section.arguments
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: 'SELECT * FROM users WHERE id = '
+  scopesBegin:
+    - source.sql.embedded
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: id
+  scopesEnd:
+    - source.sql.embedded
+    - variable.other.readwrite.global
+- source: SQL
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: print_texts
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopes:
+    - punctuation.section.arguments
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+  scopes:
+    - punctuation.definition.heredoc
+- source: '"ONE"'
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+  scopes:
+    - punctuation.definition.heredoc
+- source: '"TWO"'
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+- source: )
+  scopes:
+    - punctuation.section.arguments
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: first text
+  scopesBegin:
+    - string.unquoted.heredoc
+- source: ONE
+- source: second text
+  scopesEnd:
+    - string.unquoted.heredoc
+- source: TWO
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' no heredocs'
+  scopesEnd:
+    - comment.line.number-sign
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: shifted
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: ' SIZE'
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: string
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: ''''
+  scopesBegin:
+    - string.quoted.single
+  scopes:
+    - punctuation.definition.string.begin
+- source: a <<"END" in a string
+- source: ''''
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.single
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' and <<"END" in a comment'
+  scopesEnd:
+    - comment.line.number-sign
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: last
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: number
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: '2'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' directly behind a word, or behind a "\ "'
+  scopesEnd:
+    - comment.line.number-sign
+- source: show
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopes:
+    - punctuation.section.arguments
+- source: sprintf
+  scopes:
+    - support.function
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+  scopes:
+    - punctuation.definition.heredoc
+- source: END
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: name
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: )
+  scopes:
+    - punctuation.section.arguments
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: Dear %s
+  scopes:
+    - string.unquoted.heredoc
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: print
+  scopesBegin:
+    - support.function
+- source: STDERR
+  scopesEnd:
+    - support.function
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+  scopes:
+    - punctuation.definition.heredoc
+- source: END
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: 'Dear '
+  scopesBegin:
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: name
+  scopesEnd:
+    - string.unquoted.heredoc
+    - variable.other.readwrite.global
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: init
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopes:
+    - punctuation.section.arguments
+- source: \
+  scopes:
+    - keyword.operator
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+  scopes:
+    - punctuation.definition.heredoc
+- source: '"END"'
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+- source: )
+  scopes:
+    - punctuation.section.arguments
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: 'Dear '
+  scopesBegin:
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: name
+  scopesEnd:
+    - string.unquoted.heredoc
+    - variable.other.readwrite.global
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' directly behind a bracket or an operator'
+  scopesEnd:
+    - comment.line.number-sign
+- source: show
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopes:
+    - punctuation.section.arguments
+- source: '['
+  scopes:
+    - punctuation.section.square-brackets
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+  scopes:
+    - punctuation.definition.heredoc
+- source: '"END"'
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ']'
+  scopes:
+    - punctuation.section.square-brackets
+- source: )
+  scopes:
+    - punctuation.section.arguments
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: 'Dear '
+  scopesBegin:
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: name
+  scopesEnd:
+    - string.unquoted.heredoc
+    - variable.other.readwrite.global
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: show
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopes:
+    - punctuation.section.arguments
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: text
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '||'
+  scopes:
+    - keyword.operator.logical
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+  scopes:
+    - punctuation.definition.heredoc
+- source: END
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: )
+  scopes:
+    - punctuation.section.arguments
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: 'Dear '
+  scopesBegin:
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: name
+  scopesEnd:
+    - string.unquoted.heredoc
+    - variable.other.readwrite.global
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: name
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' two on one line, which have the color of the last one, and a shift behind one'
+  scopesEnd:
+    - comment.line.number-sign
+- source: show
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopes:
+    - punctuation.section.arguments
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+  scopes:
+    - punctuation.definition.heredoc
+- source: '"ONE"'
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.doublequote
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.quote
+  scopes:
+    - punctuation.definition.heredoc
+- source: '''TWO'''
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc.quote
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: '2'
+  scopes:
+    - constant.numeric.decimal
+- source: )
+  scopes:
+    - punctuation.section.arguments
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: Dear $name
+  scopesBegin:
+    - string.unquoted.heredoc.quote
+- source: ONE
+- source: Dear $name
+  scopesEnd:
+    - string.unquoted.heredoc.quote
+- source: TWO
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: name
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' a "<<" in a string from q(), qq{} and friends, which starts no heredoc'
+  scopesEnd:
+    - comment.line.number-sign
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: code
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: q(
+  scopesBegin:
+    - string.quoted.other.q-paren
+  scopes:
+    - punctuation.definition.string.begin
+- source: $_=<<'';y;a;b;
+- source: )
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-paren
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: name
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement

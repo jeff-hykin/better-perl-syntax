@@ -142,23 +142,22 @@
   scopes:
     - keyword.operator.comparison
 - source: /
-  scopes:
-    - punctuation.section.regexp
-- source: .
   scopesBegin:
     - string.regexp
+  scopes:
+    - punctuation.definition.string
+- source: .
   scopes:
     - constant.character.character-class.regexp
 - source: +
   scopes:
     - keyword.operator.quantifier.regexp
-  scopesEnd:
-    - string.regexp
 - source: /
   scopes:
-    - punctuation.section.regexp
+    - punctuation.definition.string
   scopesEnd:
     - meta.control.evaluation
+    - string.regexp
 - source: )
   scopes:
     - punctuation.section.parens.control
@@ -254,10 +253,10 @@
     - comment.line.number-sign
 - source: system
   scopes:
-    - entity.name.function.call
+    - support.function
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: '"'
   scopesBegin:
     - string.quoted.double
@@ -271,7 +270,7 @@
     - string.quoted.double
 - source: )
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: '#'
   scopesBegin:
     - comment.line.number-sign
@@ -331,16 +330,16 @@
     - comment.line.number-sign
 - source: print
   scopes:
-    - entity.name.function.call
+    - support.function
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: '100'
   scopes:
     - constant.numeric.decimal
 - source: )
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: '#'
   scopesBegin:
     - comment.line.number-sign

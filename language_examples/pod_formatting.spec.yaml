@@ -1,0 +1,283 @@
+- source: '=head1'
+  scopesBegin:
+    - comment.block.documentation
+  scopes:
+    - storage.type.class.pod
+- source: Formatting Codes
+  scopes:
+    - variable.other.pod
+- source: 'Plain ones like '
+- source: I<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: love
+  scopes:
+    - markup.italic.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', '
+- source: B<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: cold
+  scopes:
+    - markup.bold.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ' and '
+- source: C<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: cream
+  scopes:
+    - markup.raw.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', and ones with several brackets,'
+- source: 'like '
+- source: I<<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: ' $a > $b '
+  scopes:
+    - markup.italic.pod
+- source: '>>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', '
+- source: B<<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: ' $x->y '
+  scopes:
+    - markup.bold.pod
+- source: '>>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ' and '
+- source: C<<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: ' $x->y '
+  scopes:
+    - markup.raw.pod
+- source: '>>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', or '
+- source: C<<<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: ' $x << 2 '
+  scopes:
+    - markup.raw.pod
+- source: '>>>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: .
+- source: 'Some '
+- source: C<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: code
+  scopes:
+    - markup.raw.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', then '
+- source: C<<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: ' more->code '
+  scopes:
+    - markup.raw.pod
+- source: '>>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', and '
+- source: C<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: code
+  scopes:
+    - markup.raw.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ' again.'
+- source: '=cut'
+  scopesBegin:
+    - storage.type.class.pod
+- source: '=head2'
+  scopesEnd:
+    - storage.type.class.pod
+- source: 'With '
+  scopesBegin:
+    - variable.other.pod
+- source: B<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: brackets
+  scopes:
+    - markup.bold.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ' in the text'
+  scopesEnd:
+    - variable.other.pod
+- source: 'Ones like '
+- source: I<<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: ' $a > $b '
+  scopes:
+    - markup.italic.pod
+- source: '>>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', '
+- source: C<<<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: ' $a >> $b '
+  scopes:
+    - markup.raw.pod
+- source: '>>>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ' and '
+- source: C<<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: ' $x->y '
+  scopes:
+    - markup.raw.pod
+- source: '>>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ' with more '
+- source: C<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: text
+  scopes:
+    - markup.raw.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ' behind.'
+- source: 'Nested ones like '
+- source: B<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: 'bold '
+  scopesBegin:
+    - markup.bold.pod
+- source: I<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: and italic
+  scopes:
+    - markup.italic.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ' text'
+  scopesEnd:
+    - markup.bold.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', '
+- source: I<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: B<<
+  scopesBegin:
+    - markup.italic.pod
+    - entity.name.type.instance.pod
+- source: ' $a > $b '
+  scopes:
+    - markup.bold.pod
+- source: '>>'
+  scopesEnd:
+    - markup.italic.pod
+    - entity.name.type.instance.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', '
+- source: S<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: C<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: my $x
+  scopes:
+    - markup.raw.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ' text'
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', '
+- source: L<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: C<
+  scopesBegin:
+    - markup.underline.link.hyperlink.pod
+    - entity.name.type.instance.pod
+- source: perl
+  scopes:
+    - markup.raw.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: '|perl'
+  scopesEnd:
+    - markup.underline.link.hyperlink.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ','
+- source: 'and '
+- source: F<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: some/file
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', '
+- source: E<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: gt
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', '
+- source: X<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: index
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: ', '
+- source: Z<>
+  scopes:
+    - entity.name.type.instance.pod
+- source: .
+- source: '=cut'
+  scopes:
+    - storage.type.class.pod

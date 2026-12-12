@@ -1,0 +1,712 @@
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: opts
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '->'
+  scopes:
+    - keyword.operator.comparison
+- source: '{'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: ''''
+  scopesBegin:
+    - string.quoted.single
+  scopes:
+    - punctuation.definition.string.begin
+- source: mockurl
+- source: ''''
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.single
+- source: '}'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: '=~'
+  scopes:
+    - keyword.operator.comparison
+- source: s
+  scopesBegin:
+    - string.regexp.replace.nested_braces
+    - punctuation.definition.string
+  scopes:
+    - support.function
+- source: '{'
+  scopesEnd:
+    - punctuation.definition.string
+- source: ^
+  scopes:
+    - keyword.control.anchor.regexp
+- source: https
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.nested_braces
+- source: '{'
+  scopesBegin:
+    - string.regexp.replace.format.nested_braces
+  scopes:
+    - punctuation.definition.string
+- source: http
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.format.nested_braces
+- source: if
+  scopes:
+    - keyword.control
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: opts
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '->'
+  scopes:
+    - keyword.operator.comparison
+- source: '{'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: ''''
+  scopesBegin:
+    - string.quoted.single
+  scopes:
+    - punctuation.definition.string.begin
+- source: http
+- source: ''''
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.single
+- source: '}'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: '----- clear out test directory -----'
+  scopesEnd:
+    - comment.line.number-sign
+- source: rmtree
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopes:
+    - punctuation.section.arguments
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: opts
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '->'
+  scopes:
+    - keyword.operator.comparison
+- source: '{'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: ''''
+  scopesBegin:
+    - string.quoted.single
+  scopes:
+    - punctuation.definition.string.begin
+- source: jobdir
+- source: ''''
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.single
+- source: '}'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: )
+  scopes:
+    - punctuation.section.arguments
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '"'
+  scopesBegin:
+    - string.quoted.double
+  scopes:
+    - punctuation.definition.string.begin
+- source: stuff to change
+- source: '"'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.double
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: if
+  scopes:
+    - keyword.control.if
+- source: (
+  scopes:
+    - punctuation.section.parens.control
+- source: $
+  scopesBegin:
+    - meta.control.evaluation
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '=~'
+  scopes:
+    - keyword.operator.comparison
+- source: s
+  scopesBegin:
+    - string.regexp.replace.nested_braces
+    - punctuation.definition.string
+  scopes:
+    - support.function
+- source: '{'
+  scopesEnd:
+    - punctuation.definition.string
+- source: change
+- source: $
+  scopes:
+    - keyword.control.anchor.regexp
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.nested_braces
+- source: '{'
+  scopesBegin:
+    - string.regexp.replace.format.nested_braces
+  scopes:
+    - punctuation.definition.string
+- source: celebrate
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - meta.control.evaluation
+    - string.regexp.replace.format.nested_braces
+- source: )
+  scopes:
+    - punctuation.section.parens.control
+- source: '{'
+  scopes:
+    - punctuation.section.block.control
+- source: '#'
+  scopesBegin:
+    - meta.control.body
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' this should be highlighted like a comment'
+  scopesEnd:
+    - comment.line.number-sign
+- source: print
+  scopes:
+    - support.function
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+  scopesEnd:
+    - meta.control.body
+- source: '}'
+  scopes:
+    - punctuation.section.block.control
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' more substitutions with brackets'
+  scopesEnd:
+    - comment.line.number-sign
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '=~'
+  scopes:
+    - keyword.operator.comparison
+- source: s
+  scopesBegin:
+    - string.regexp.replace.nested_braces
+    - punctuation.definition.string
+  scopes:
+    - support.function
+- source: '{'
+  scopesEnd:
+    - punctuation.definition.string
+- source: a
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.nested_braces
+- source: '{'
+  scopesBegin:
+    - string.regexp.replace.format.nested_braces
+  scopes:
+    - punctuation.definition.string
+- source: b
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.format.nested_braces
+- source: g
+  scopes:
+    - string.regexp.replace
+    - punctuation.definition.string
+    - keyword.control.regexp-option
+- source: and
+  scopes:
+    - keyword.operator.alias.and
+- source: print
+  scopes:
+    - support.function
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '=~'
+  scopes:
+    - keyword.operator.comparison
+- source: s
+  scopesBegin:
+    - string.regexp.replace.nested_parens
+    - punctuation.definition.string
+  scopes:
+    - support.function
+- source: (
+  scopesEnd:
+    - punctuation.definition.string
+- source: a
+- source: )
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.nested_parens
+- source: (
+  scopesBegin:
+    - string.regexp.replace.format.nested_parens
+  scopes:
+    - punctuation.definition.string
+- source: b
+- source: )
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.format.nested_parens
+- source: for
+  scopes:
+    - keyword.control
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ..
+  scopes:
+    - keyword.operator
+- source: '3'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '=~'
+  scopes:
+    - keyword.operator.comparison
+- source: s
+  scopesBegin:
+    - string.regexp.replace.nested_brackets
+    - punctuation.definition.string
+  scopes:
+    - support.function
+- source: '['
+  scopesEnd:
+    - punctuation.definition.string
+- source: a
+- source: ']'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.nested_brackets
+- source: '['
+  scopesBegin:
+    - string.regexp.replace.format.nested_brackets
+  scopes:
+    - punctuation.definition.string
+- source: b
+- source: ']'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.format.nested_brackets
+- source: if
+  scopes:
+    - keyword.control
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '=~'
+  scopes:
+    - keyword.operator.comparison
+- source: s
+  scopesBegin:
+    - string.regexp.replace.nested_ltgt
+    - punctuation.definition.string
+  scopes:
+    - support.function
+- source: <
+  scopesEnd:
+    - punctuation.definition.string
+- source: a
+- source: '>'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.nested_ltgt
+- source: <
+  scopesBegin:
+    - string.regexp.replace.format.nested_ltgt
+  scopes:
+    - punctuation.definition.string
+- source: b
+- source: '>'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.format.nested_ltgt
+- source: '||'
+  scopes:
+    - keyword.operator.logical
+- source: print
+  scopes:
+    - support.function
+- source: '2'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '=~'
+  scopes:
+    - keyword.operator.comparison
+- source: s
+  scopesBegin:
+    - string.regexp.replace.nested_braces
+    - punctuation.definition.string
+  scopes:
+    - support.function
+- source: '{'
+  scopesEnd:
+    - punctuation.definition.string
+- source: a
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.nested_braces
+- source: ''''
+  scopesBegin:
+    - string.regexp.replace.format.single_quote
+  scopes:
+    - punctuation.definition.string
+- source: b
+- source: ''''
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.format.single_quote
+- source: if
+  scopes:
+    - keyword.control
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '=~'
+  scopes:
+    - keyword.operator.comparison
+- source: s
+  scopesBegin:
+    - string.regexp.replace.nested_braces
+    - punctuation.definition.string
+  scopes:
+    - support.function
+- source: '{'
+  scopesEnd:
+    - punctuation.definition.string
+- source: a
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.nested_braces
+- source: '{'
+  scopesBegin:
+    - string.regexp.replace.format.nested_braces
+  scopes:
+    - punctuation.definition.string
+- source: b
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.format.nested_braces
+- source: if
+  scopes:
+    - keyword.control
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '=~'
+  scopes:
+    - keyword.operator.comparison
+- source: s
+  scopesBegin:
+    - string.regexp.replace.nested_braces
+    - punctuation.definition.string
+  scopes:
+    - support.function
+- source: '{'
+  scopesEnd:
+    - punctuation.definition.string
+- source: a
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.nested_braces
+- source: '# a comment'
+  scopes:
+    - comment.line.number-sign
+- source: '{'
+  scopesBegin:
+    - string.regexp.replace.format.nested_braces
+  scopes:
+    - punctuation.definition.string
+- source: b
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.format.nested_braces
+- source: x
+  scopes:
+    - string.regexp.replace
+    - punctuation.definition.string
+    - keyword.control.regexp-option
+- source: if
+  scopes:
+    - keyword.control
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: foo
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: '@'
+  scopesBegin:
+    - variable.other.readwrite.global.array
+  scopes:
+    - punctuation.definition.variable
+- source: changed
+  scopesEnd:
+    - variable.other.readwrite.global.array
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: map
+  scopes:
+    - support.function
+- source: '{'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: s
+  scopesBegin:
+    - string.regexp.replace.nested_braces
+    - punctuation.definition.string
+  scopes:
+    - support.function
+- source: '{'
+  scopesEnd:
+    - punctuation.definition.string
+- source: a
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.nested_braces
+- source: '{'
+  scopesBegin:
+    - string.regexp.replace.format.nested_braces
+  scopes:
+    - punctuation.definition.string
+- source: b
+- source: '}'
+  scopes:
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp.replace.format.nested_braces
+- source: r
+  scopes:
+    - string.regexp.replace
+    - punctuation.definition.string
+    - keyword.control.regexp-option
+- source: '}'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: '@'
+  scopesBegin:
+    - variable.other.readwrite.global.array
+  scopes:
+    - punctuation.definition.variable
+- source: list
+  scopesEnd:
+    - variable.other.readwrite.global.array
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: last
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement

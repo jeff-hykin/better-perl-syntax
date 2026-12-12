@@ -1,0 +1,188 @@
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' The filehandle _ behind file tests and stat, and the words that only look like it.'
+  scopesEnd:
+    - comment.line.number-sign
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: size
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '-s'
+  scopes:
+    - keyword.operator.filetest
+- source: _
+  scopes:
+    - support.function
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: print
+  scopesBegin:
+    - support.function
+- source: STDERR
+  scopesEnd:
+    - support.function
+- source: '"'
+  scopesBegin:
+    - string.quoted.double
+  scopes:
+    - punctuation.definition.string.begin
+- source: big
+- source: \n
+  scopes:
+    - constant.character.escape
+- source: '"'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.double
+- source: if
+  scopes:
+    - keyword.control
+- source: '-f'
+  scopes:
+    - keyword.operator.filetest
+- source: _
+  scopes:
+    - support.function
+- source: '&&'
+  scopes:
+    - keyword.operator.logical
+- source: '-x'
+  scopes:
+    - keyword.operator.filetest
+- source: _
+  scopes:
+    - support.function
+- source: and
+  scopes:
+    - keyword.operator.alias.and
+- source: '-f'
+  scopesBegin:
+    - keyword.operator.filetest
+- source: '-w'
+  scopesEnd:
+    - keyword.operator.filetest
+- source: _
+  scopes:
+    - support.function
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: '@'
+  scopesBegin:
+    - variable.other.readwrite.global.array
+  scopes:
+    - punctuation.definition.variable
+- source: info
+  scopesEnd:
+    - variable.other.readwrite.global.array
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: stat
+  scopesBegin:
+    - support.function
+- source: _
+  scopesEnd:
+    - support.function
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: '@'
+  scopesBegin:
+    - variable.other.readwrite.global.array
+  scopes:
+    - punctuation.definition.variable
+- source: link
+  scopesEnd:
+    - variable.other.readwrite.global.array
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: lstat
+  scopes:
+    - support.function
+- source: (
+  scopes:
+    - punctuation.section.parens
+- source: _
+  scopes:
+    - support.function
+- source: )
+  scopes:
+    - punctuation.section.parens
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: other
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: $
+  scopesBegin:
+    - variable.other.predefined
+  scopes:
+    - punctuation.definition.variable
+- source: _
+  scopesEnd:
+    - variable.other.predefined
+- source: .
+  scopes:
+    - keyword.operator
+- source: _private
+  scopes:
+    - entity.name.function.call
+- source: (
+  scopesBegin:
+    - punctuation.section.arguments
+- source: )
+  scopesEnd:
+    - punctuation.section.arguments
+- source: .
+  scopes:
+    - keyword.operator
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: object
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '->'
+  scopes:
+    - keyword.operator.comparison
+- source: _
+- source: ;
+  scopes:
+    - punctuation.terminator.statement

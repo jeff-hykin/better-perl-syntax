@@ -42,6 +42,7 @@ tokens = [
     { representation: "||",   areOperators: true, areLogicalOperators: true },
     { representation: "or",   areOperators: true, areLogicalOperators: true, areOperatorAliases: true },
     { representation: "//",   areOperators: true, areLogicalOperators: true },
+    { representation: "!",    areOperators: true, areLogicalOperators: true },
     # bitwise,
     { representation: "<<=",  areOperators: true, areBitwiseOperators: true, areAssignmentOperators: true },
     { representation: ">>=",  areOperators: true, areBitwiseOperators: true, areAssignmentOperators: true },
@@ -53,11 +54,16 @@ tokens = [
     { representation: "&",    areOperators: true, areBitwiseOperators: true },
     { representation: "|",    areOperators: true, areBitwiseOperators: true },
     { representation: "^",    areOperators: true, areBitwiseOperators: true },
+    { representation: "~",    areOperators: true, areBitwiseOperators: true },
     # assignment,
     { representation: "=",    areOperators: true, areAssignmentOperators: true },
     # other
     { representation: ".",    areOperators: true },
     { representation: ".=",   areOperators: true, areAssignmentOperators: true },
+    { representation: "..",   areOperators: true },
+    { representation: "...",  areOperators: true },
+    { representation: "?",    areOperators: true },
+    { representation: "\\",   areOperators: true },
 ]
 
 @tokens = TokenHelper.new tokens

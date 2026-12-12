@@ -126,10 +126,10 @@
   scopesBegin:
     - meta.control.evaluation
   scopes:
-    - entity.name.function.call
+    - support.function
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: $
   scopesBegin:
     - variable.other.readwrite.global
@@ -142,18 +142,21 @@
   scopes:
     - keyword.operator.assignment
 - source: <
+  scopesBegin:
+    - meta.readline
   scopes:
     - punctuation.separator.readline
 - source: STDIN
   scopes:
-    - meta.readline
     - support.function
 - source: '>'
   scopes:
     - punctuation.separator.readline
+  scopesEnd:
+    - meta.readline
 - source: )
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
   scopesEnd:
     - meta.control.evaluation
 - source: )
@@ -183,11 +186,11 @@
   scopes:
     - keyword.operator.comparison
 - source: /
-  scopes:
-    - punctuation.section.regexp
-- source: ^
   scopesBegin:
     - string.regexp
+  scopes:
+    - punctuation.definition.string
+- source: ^
   scopes:
     - keyword.control.anchor.regexp
 - source: '['
@@ -202,13 +205,13 @@
   scopes:
     - punctuation.definition.character-class.regexp
   scopesEnd:
-    - string.regexp
     - constant.other.character-class.set.regexp
 - source: /
   scopes:
-    - punctuation.section.regexp
+    - punctuation.definition.string
   scopesEnd:
     - meta.control.evaluation
+    - string.regexp
 - source: )
   scopes:
     - punctuation.section.parens.control
@@ -287,7 +290,7 @@
     - string.quoted.double
 - source: if
   scopes:
-    - keyword.control.if
+    - keyword.control
 - source: $
   scopesBegin:
     - variable.other.readwrite.global
@@ -373,10 +376,10 @@
     - comment.line.number-sign
 - source: system
   scopes:
-    - entity.name.function.call
+    - support.function
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: '"'
   scopesBegin:
     - string.quoted.double
@@ -390,7 +393,7 @@
     - string.quoted.double
 - source: )
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: '#'
   scopesBegin:
     - comment.line.number-sign
@@ -450,16 +453,16 @@
     - comment.line.number-sign
 - source: print
   scopes:
-    - entity.name.function.call
+    - support.function
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: '100'
   scopes:
     - constant.numeric.decimal
 - source: )
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: '#'
   scopesBegin:
     - comment.line.number-sign
@@ -526,10 +529,12 @@
     - keyword.operator.assignment
 - source: <
   scopesBegin:
+    - meta.readline
     - punctuation.separator.readline
 - source: '>'
   scopesEnd:
     - meta.control.evaluation
+    - meta.readline
     - punctuation.separator.readline
 - source: )
   scopes:
