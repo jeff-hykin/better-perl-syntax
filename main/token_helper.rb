@@ -9,32 +9,16 @@ require 'pathname'
 #
 class TokenHelper
     attr_accessor :tokens
-    def initialize(tokens, for_each_token:nil)
+    def initialize(tokens)
         @tokens = tokens
-        if for_each_token != nil
-            for each in @tokens
-                for_each_token[each]
-            end
-        end
     end
 
 
     def tokensThat(*adjectives)
-        matches = @tokens.select do |each_token|
-            output = true
-            for each_adjective in adjectives
-                # make sure to fail on negated symbols
-                if each_adjective.is_a? NegatedSymbol
-                    if each_token[each_adjective.to_sym] == true
-                        output = false
-                        break
-                    end
-                elsif each_token[each_adjective] != true
-                    output = false
-                    break
-                end
+        matches = @tokens.select do |token|
+            adjectives.all? do |adjective|
+                adjective.is_a?(NegatedSymbol) ? token[adjective.to_sym] != true : token[adjective] == true
             end
-            output
         end
         # sort from longest to shortest
         matches.sort do |token1, token2|
@@ -43,37 +27,14 @@ class TokenHelper
     end
 
     def representationsThat(*adjectives)
-        matches = self.tokensThat(*adjectives)
-        return matches.map do |each| each[:representation] end
-    end
-
-    def lookBehindToAvoidWordsThat(*adjectives)
-        array_of_invalid_names = self.representationsThat(*adjectives)
-        if array_of_invalid_names.size == 0
-            return Pattern.new(//)
-        end
-        return Pattern.new(/\b/).lookBehindToAvoid(/#{array_of_invalid_names.map { |each| '\W'+each+'|^'+each } .join('|')}/)
-    end
-
-    def lookAheadToAvoidWordsThat(*adjectives)
-        array_of_invalid_names = self.representationsThat(*adjectives)
-        if array_of_invalid_names.size == 0
-            return Pattern.new(//)
-        end
-        return Pattern.new(/\b/).lookAheadToAvoid(/#{array_of_invalid_names.map { |each| each+'\W|'+each+'\$' } .join('|')}/)
+        tokensThat(*adjectives).map { |token| token[:representation] }
     end
 
     def that(*adjectives)
         representations = representationsThat(*adjectives)
-        if representations.size == 0
-            return Pattern.new(//)
-        end
-        regex_internals = representations.map do |each|
-             Regexp.escape(each)
-        end.join('|')
-        return Pattern.new(/(?:#{regex_internals})/)
+        return Pattern.new(//) if representations.empty?
         # oneOf has problems (as of 2024-07)
-        # return oneOf(representationsThat(*adjectives))
+        Pattern.new(/(?:#{representations.map { |each| Regexp.escape(each) }.join('|')})/)
     end
 end
 
@@ -86,15 +47,15 @@ class NegatedSymbol
         @symbol = a_symbol
     end
     def to_s
-        return "not(#{@symbol.to_s})"
+        "not(#{@symbol})"
     end
     def to_sym
-        return @symbol
+        @symbol
     end
 end
 
 class Symbol
     def !@
-        return NegatedSymbol.new(self)
+        NegatedSymbol.new(self)
     end
 end

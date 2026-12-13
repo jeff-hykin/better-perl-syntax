@@ -39,12 +39,12 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
     variableBounds = ->(regex_pattern) do
         lookBehindToAvoid(@standard_character).then(regex_pattern).lookAheadToAvoid(@standard_character)
     end
-    @variable = variable = variableBounds[part_of_a_variable].then(@tokens.lookBehindToAvoidWordsThat(:areKeywords))
+    @variable = variableBounds[part_of_a_variable]
 
 # 
 # shared patterns
 # 
-    def numeric_constant(allow_user_defined_literals: false, separator:"'")
+    def numeric_constant(separator:"'")
         # both C and C++ treat any sequence of digits, letter, periods, and valid separators
         # as a single numeric constant even if such a sequence forms no valid
         # constant/literal
@@ -177,34 +177,8 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
             match: Pattern.new(/[lLfF]/).lookAheadToAvoid(/\w/),
             tag_as: "keyword.other.unit.suffix.floating-point"
             )
-        
-        
-        hex_ending = end_pattern
-        decimal_ending = end_pattern
-        binary_ending = end_pattern
-        octal_ending = end_pattern
-        
-        decimal_user_defined_literal_pattern = Pattern.new(
-                match: maybe(Pattern.new(/\w/).lookBehindToAvoid(/[0-9eE]/).then(/\w*/)).then(end_pattern),
-                tag_as: "keyword.other.unit.user-defined"
-            )
-        hex_user_defined_literal_pattern = Pattern.new(
-                match: maybe(Pattern.new(/\w/).lookBehindToAvoid(/[0-9a-fA-FpP]/).then(/\w*/)).then(end_pattern),
-                tag_as: "keyword.other.unit.user-defined"
-            )
-        normal_user_defined_literal_pattern = Pattern.new(
-                match: maybe(Pattern.new(/\w/).lookBehindToAvoid(/[0-9]/).then(/\w*/)).then(end_pattern),
-                tag_as: "keyword.other.unit.user-defined"
-            )
-        
-        if allow_user_defined_literals
-            hex_ending     = hex_user_defined_literal_pattern
-            decimal_ending = decimal_user_defined_literal_pattern
-            binary_ending  = normal_user_defined_literal_pattern
-            octal_ending   = normal_user_defined_literal_pattern
-        end
 
-        # 
+        #
         # How this works
         # 
         # first a range (the whole number) is found
@@ -219,13 +193,13 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                     # only a single include pattern should match
                     includes: [
                         # floating point
-                        hex_prefix    .maybe(hex_digits    ).then(hex_point    ).maybe(hex_digits    ).maybe(hex_exponent    ).maybe(floating_suffix).then(hex_ending),
-                        decimal_prefix.maybe(decimal_digits).then(decimal_point).maybe(decimal_digits).maybe(decimal_exponent).maybe(floating_suffix).then(decimal_ending),
+                        hex_prefix    .maybe(hex_digits    ).then(hex_point    ).maybe(hex_digits    ).maybe(hex_exponent    ).maybe(floating_suffix).then(end_pattern),
+                        decimal_prefix.maybe(decimal_digits).then(decimal_point).maybe(decimal_digits).maybe(decimal_exponent).maybe(floating_suffix).then(end_pattern),
                         # numeric
-                        binary_prefix .then(binary_digits )                        .maybe(numeric_suffix).then(binary_ending ),
-                        octal_prefix  .then(octal_digits  )                        .maybe(numeric_suffix).then(octal_ending  ),
-                        hex_prefix    .then(hex_digits    ).maybe(hex_exponent    ).maybe(numeric_suffix).then(hex_ending    ),
-                        decimal_prefix.then(decimal_digits).maybe(decimal_exponent).maybe(numeric_suffix).then(decimal_ending),
+                        binary_prefix .then(binary_digits )                        .maybe(numeric_suffix).then(end_pattern),
+                        octal_prefix  .then(octal_digits  )                        .maybe(numeric_suffix).then(end_pattern),
+                        hex_prefix    .then(hex_digits    ).maybe(hex_exponent    ).maybe(numeric_suffix).then(end_pattern),
+                        decimal_prefix.then(decimal_digits).maybe(decimal_exponent).maybe(numeric_suffix).then(end_pattern),
                         # invalid
                         Pattern.new(
                             match: oneOrMoreOf(Pattern.new(valid_single_character).or(valid_after_exponent)),
@@ -237,14 +211,21 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
         )
     end
     
-    def c_style_control(keyword:"", primary_inlcudes:[],  parentheses_include:[], body_includes:[], secondary_includes:[])
+    def bracketed(opening, closing, scope, includes = [:$initial_context], **options)
         PatternRange.new(
-            start_pattern: Pattern.new(
-                Pattern.new(/\s*+/).then(
-                    match: lookBehindToAvoid(@standard_character).then(/#{keyword}/).lookAheadToAvoid(@standard_character),
-                    tag_as: "keyword.control.#{keyword}"
-                ).then(/\s*+/)
-            ),
+            **options,
+            start_pattern: Pattern.new(match: opening, tag_as: scope),
+            end_pattern: Pattern.new(match: closing, tag_as: scope),
+            includes: includes,
+        )
+    end
+
+    def c_style_control(keyword)
+        PatternRange.new(
+            start_pattern: Pattern.new(/\s*+/).then(
+                match: lookBehindToAvoid(@standard_character).then(/#{keyword}/).lookAheadToAvoid(@standard_character),
+                tag_as: "keyword.control.#{keyword}"
+            ).then(/\s*+/),
             end_pattern: Pattern.new(
                 match: Pattern.new(
                     match: /;/,
@@ -255,29 +236,15 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                 )
             ),
             includes: [
-                *primary_inlcudes,
+                # the ".perl" in these scopes is a workaround for a bug in ruby_grammar_builder
+                bracketed(/\(/, /\)/, "punctuation.section.parens.control", tag_content_as: "meta.control.evaluation.perl"),
                 PatternRange.new(
-                    tag_content_as: "meta.control.evaluation.perl", # this ".perl" is a workaround for a bug in ruby_grammar_builder
-                    start_pattern: Pattern.new(
-                        match: /\(/,
-                        tag_as: "punctuation.section.parens.control",
-                    ),
-                    end_pattern: Pattern.new(
-                        match: /\)/,
-                        tag_as: "punctuation.section.parens.control",
-                    ),
-                    includes: parentheses_include
-                ),
-                PatternRange.new(
-                    tag_content_as: "meta.control.body.perl", # this ".perl" is a workaround for a bug in ruby_grammar_builder
-                    start_pattern: Pattern.new(
-                        match: /\{/,
-                        tag_as: "punctuation.section.block.control"
-                    ),
+                    tag_content_as: "meta.control.body.perl",
+                    start_pattern: Pattern.new(match: /\{/, tag_as: "punctuation.section.block.control"),
                     end_pattern: lookAheadFor(/\}/),
-                    includes: body_includes
+                    includes: [ :$initial_context ]
                 ),
-                *secondary_includes
+                :$initial_context,
             ]
         )
     end
@@ -409,26 +376,7 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
 #
     # 
     # comment
-    # 
-        # {
-        # 		"begin": "^(?==[a-zA-Z]+)",
-        # 		"end": "^(=cut\\b.*$)",
-        # 		"endCaptures": {
-        # 			"1": {
-        # 				"patterns": [
-        # 					{
-        # 						"include": "#pod"
-        # 					}
-        # 				]
-        # 			}
-        # 		},
-        # 		"name": "comment.block.documentation.perl",
-        # 		"patterns": [
-        # 			{
-        # 				"include": "#pod"
-        # 			}
-        # 		]
-        # }
+    #
     grammar[:block_comment] = PatternRange.new(
         tag_as: "comment.block.documentation.perl",
         start_pattern: Pattern.new(
@@ -471,25 +419,16 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
     # builtins
     # 
         grammar[:special_identifiers] = [
-            Pattern.new(
-                match: /\$\^[A-Z^_?\[\]]/,
-                tag_as: "variable.language.special.caret"
-            ),
-            Pattern.new(
-                match: variableBounds[/undef/],
-                tag_as: "constant.language.undef",
-            )
+            Pattern.new(match: /\$\^[A-Z^_?\[\]]/, tag_as: "variable.language.special.caret"),
+            Pattern.new(match: variableBounds[/undef/], tag_as: "constant.language.undef"),
         ]
             
-    # 
+    #
     # operators
-    # 
-        grammar[:keyword_operators]  = [
-            Pattern.new(
-                match: variableBounds[@tokens.that(:areOperatorAliases)],
-                tag_as: "keyword.operator.alias.$match",
-            ),
-        ]
+    #
+        grammar[:keyword_operators] = [ Pattern.new(match: variableBounds[@tokens.that(:areOperatorAliases)], tag_as: "keyword.operator.alias.$match") ]
+        # leaves out the word operators, like "eq" and "and", which :keyword_operators takes
+        symbol_operators = ->(*adjectives, scope) { Pattern.new(match: @tokens.that(*adjectives, not(:areOperatorAliases)), tag_as: scope) }
         grammar[:operators] = [
             PatternRange.new(
                 tag_content_as: "meta.readline.perl", # this ".perl" is a workaround for a bug in ruby_grammar_builder
@@ -505,83 +444,26 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                 ),
                 includes: [ :$initial_context ]
             ),
-            Pattern.new(
-                match: @tokens.that(:areComparisonOperators, not(:areOperatorAliases)),
-                tag_as: "keyword.operator.comparison",
-            ),
-            Pattern.new(
-                match: @tokens.that(:areAssignmentOperators, not(:areOperatorAliases)),
-                tag_as: "keyword.operator.assignment",
-            ),
-            Pattern.new(
-                match: @tokens.that(:areLogicalOperators, not(:areOperatorAliases)),
-                tag_as: "keyword.operator.logical",
-            ),
-            Pattern.new(
-                match: @tokens.that(:areArithmeticOperators, not(:areAssignmentOperators), not(:areOperatorAliases)),
-                tag_as: "keyword.operator.arithmetic",
-            ),
-            Pattern.new(
-                match: @tokens.that(:areBitwiseOperators, not(:areAssignmentOperators), not(:areOperatorAliases)),
-                tag_as: "keyword.operator.bitwise",
-            ),
-            Pattern.new(
-                match: @tokens.that(:areOperators, not(:areOperatorAliases)),
-                tag_as: "keyword.operator",
-            ),
+            symbol_operators[:areComparisonOperators, "keyword.operator.comparison"],
+            symbol_operators[:areAssignmentOperators, "keyword.operator.assignment"],
+            symbol_operators[:areLogicalOperators, "keyword.operator.logical"],
+            symbol_operators[:areArithmeticOperators, not(:areAssignmentOperators), "keyword.operator.arithmetic"],
+            symbol_operators[:areBitwiseOperators, not(:areAssignmentOperators), "keyword.operator.bitwise"],
+            symbol_operators[:areOperators, "keyword.operator"],
         ]
-    # 
+    #
     # state
-    # 
-        grammar[:storage_declares] = Pattern.new(
-            match: /\b(?:my|our|local|state)\b/,
-            tag_as: "storage.modifier.$match",
-        )
-    # 
+    #
+        grammar[:storage_declares] = Pattern.new(match: /\b(?:my|our|local|state)\b/, tag_as: "storage.modifier.$match")
+    #
     # punctuation
-    # 
-        grammar[:semicolon] = Pattern.new(
-            match: /;/,
-            tag_as: "punctuation.terminator.statement"
-        )
-        grammar[:comma] = Pattern.new(
-            match: /,/,
-            tag_as: "punctuation.separator.comma"
-        )
+    #
+        grammar[:semicolon] = Pattern.new(match: /;/, tag_as: "punctuation.terminator.statement")
+        grammar[:comma] = Pattern.new(match: /,/, tag_as: "punctuation.separator.comma")
         # unknown/other
-        grammar[:square_brackets] = PatternRange.new(
-            start_pattern: Pattern.new(
-                match: /\[/,
-                tag_as: "punctuation.section.square-brackets",
-            ),
-            end_pattern: Pattern.new(
-                match: /\]/,
-                tag_as: "punctuation.section.square-brackets",
-            ),
-            includes: [ :$initial_context ]
-        )
-        grammar[:curly_brackets] = PatternRange.new(
-            start_pattern: Pattern.new(
-                match: /\{/,
-                tag_as: "punctuation.section.curly-brackets",
-            ),
-            end_pattern: Pattern.new(
-                match: /\}/,
-                tag_as: "punctuation.section.curly-brackets",
-            ),
-            includes: [ :$initial_context ]
-        )
-        grammar[:parentheses] = PatternRange.new(
-            start_pattern: Pattern.new(
-                match: /\(/,
-                tag_as: "punctuation.section.parens",
-            ),
-            end_pattern: Pattern.new(
-                match: /\)/,
-                tag_as: "punctuation.section.parens",
-            ),
-            includes: [ :$initial_context ]
-        )
+        grammar[:square_brackets] = bracketed(/\[/, /\]/, "punctuation.section.square-brackets")
+        grammar[:curly_brackets] = bracketed(/\{/, /\}/, "punctuation.section.curly-brackets")
+        grammar[:parentheses] = bracketed(/\(/, /\)/, "punctuation.section.parens")
         grammar[:punctuation] = [
             :semicolon,
             :comma,
@@ -640,26 +522,16 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
             :while_statement,
             :for_statement,
         ]
-        grammar[:if_statement]    = c_style_control(keyword:"if"    , parentheses_include:[ :$initial_context ], body_includes:[ :$initial_context ], secondary_includes:[:$initial_context])
-        grammar[:elsif_statement] = c_style_control(keyword:"elsif" , parentheses_include:[ :$initial_context ], body_includes:[ :$initial_context ], secondary_includes:[:$initial_context])
-        grammar[:else_statement]  = c_style_control(keyword:"else"  , parentheses_include:[ :$initial_context ], body_includes:[ :$initial_context ], secondary_includes:[:$initial_context])
-        grammar[:while_statement] = c_style_control(keyword:"while" , parentheses_include:[ :$initial_context ], body_includes:[ :$initial_context ], secondary_includes:[:$initial_context])
-        grammar[:for_statement]   = c_style_control(keyword:"for"   , parentheses_include:[ :$initial_context ], body_includes:[ :$initial_context ], secondary_includes:[:$initial_context])
-    # 
+        grammar[:if_statement]    = c_style_control("if")
+        grammar[:elsif_statement] = c_style_control("elsif")
+        grammar[:else_statement]  = c_style_control("else")
+        grammar[:while_statement] = c_style_control("while")
+        grammar[:for_statement]   = c_style_control("for")
+    #
     # function definition
-    # 
+    #
         # see https://perldoc.perl.org/perlsub.html
-        grammar[:parameters] = PatternRange.new(
-            start_pattern: Pattern.new(
-                match: /\(/,
-                tag_as: "punctuation.section.parameters",
-            ),
-            end_pattern: Pattern.new(
-                match: /\)/,
-                tag_as: "punctuation.section.parameters",
-            ),
-            includes: [ :$initial_context ]
-        )
+        grammar[:parameters] = bracketed(/\(/, /\)/, "punctuation.section.parameters")
         grammar[:function_definition] = PatternRange.new(
             start_pattern: Pattern.new(
                 Pattern.new(
@@ -670,24 +542,12 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                     tag_as: "entity.name.function.definition",
                 )
             ),
-            end_pattern: Pattern.new(
-                Pattern.new(
-                    match: /\}/,
-                    tag_as: "punctuation.section.block.function",
-                ).or(
-                    grammar[:semicolon]
-                )
-            ),
+            end_pattern: Pattern.new(match: /\}/, tag_as: "punctuation.section.block.function").or(grammar[:semicolon]),
             includes: [
                 PatternRange.new(
-                    start_pattern: Pattern.new(
-                        match: /\{/,
-                        tag_as: "punctuation.section.block.function",  
-                    ),
+                    start_pattern: Pattern.new(match: /\{/, tag_as: "punctuation.section.block.function"),
                     end_pattern: lookAheadFor(/\}/),
-                    includes: [ 
-                        :$initial_context 
-                    ],
+                    includes: [ :$initial_context ],
                 ),
                 :parameters,
                 Pattern.new(
@@ -699,7 +559,7 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                         tag_as: "entity.name.attribute",
                     ).then(std_space)
                 ),
-                # todo: make this more restrictive 
+                # todo: make this more restrictive
                 :$initial_context
             ]
         )
@@ -708,21 +568,18 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                 Pattern.new(
                     match: @variable,
                     tag_as: "entity.name.function.call",
-                    word_cannot_be_any_of: ["qq", "qw", "q", "m", "qr", "s" , "tr", "y"], # see https://perldoc.perl.org/perlop.html#Quote-and-Quote-like-Operators
+                    word_cannot_be_any_of: %w[qq qw q m qr s tr y], # see https://perldoc.perl.org/perlop.html#Quote-and-Quote-like-Operators
                 ).then(std_space).then(
                     match: /\(/,
                     tag_as: "punctuation.section.arguments",
                 )
             ),
-            end_pattern: Pattern.new(
-                match: /\)/,
-                tag_as: "punctuation.section.arguments",
-            ),
+            end_pattern: Pattern.new(match: /\)/, tag_as: "punctuation.section.arguments"),
             includes: [ :$initial_context ]
         )
-    # 
+    #
     # Labels
-    # 
+    #
         grammar[:label] = Pattern.new(
             Pattern.new(/^/).then(std_space).then(
                 tag_as: "entity.name.label",
@@ -734,13 +591,7 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                 tag_as: "punctuation.separator.label",
             )
         )
-    # 
-    # copy over all the repos
-    # 
-        # for each_key, each_value in original_grammar["repository"]
-        #     grammar[each_key.to_sym] = each_value
-        # end
- 
+
 #
 # Save
 #
