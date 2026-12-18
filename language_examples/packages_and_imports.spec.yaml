@@ -1,0 +1,414 @@
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' Package names and "use" lines, also in the middle of a line or with a comment in between.'
+  scopesEnd:
+    - comment.line.number-sign
+- source: package
+  scopesBegin:
+    - meta.class
+  scopes:
+    - keyword.control
+- source: Foo
+  scopes:
+    - entity.name.type.class
+  scopesEnd:
+    - meta.class
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: package
+  scopesBegin:
+    - meta.class
+  scopes:
+    - keyword.control
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' hide this from PAUSE'
+  scopesEnd:
+    - comment.line.number-sign
+- source: 'Foo::Bar'
+  scopes:
+    - entity.name.type.class
+  scopesEnd:
+    - meta.class
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: package
+  scopesBegin:
+    - meta.class
+  scopes:
+    - keyword.control
+- source: 'Foo::Bar'
+  scopes:
+    - entity.name.type.class
+  scopesEnd:
+    - meta.class
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: .
+  scopes:
+    - constant.numeric.decimal.point
+- source: '2'
+  scopes:
+    - constant.numeric.decimal
+- source: '{'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: x
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: '}'
+  scopesBegin:
+    - punctuation.section.curly-brackets
+- source: '{'
+  scopesEnd:
+    - punctuation.section.curly-brackets
+- source: package
+  scopesBegin:
+    - meta.class
+  scopes:
+    - keyword.control
+- source: 'Foo::Baz'
+  scopes:
+    - entity.name.type.class
+  scopesEnd:
+    - meta.class
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: sub
+  scopes:
+    - storage.type.sub
+- source: new
+  scopes:
+    - entity.name.function.definition
+- source: '{'
+  scopes:
+    - punctuation.section.block.function
+- source: return
+  scopes:
+    - keyword.control
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: '}'
+  scopes:
+    - punctuation.section.block.function
+- source: '}'
+  scopesBegin:
+    - punctuation.section.curly-brackets
+- source: '{'
+  scopesEnd:
+    - punctuation.section.curly-brackets
+- source: package
+  scopesBegin:
+    - meta.class
+  scopes:
+    - keyword.control
+- source: flock
+  scopes:
+    - entity.name.type.class
+  scopesEnd:
+    - meta.class
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: use
+  scopesBegin:
+    - meta.import
+  scopes:
+    - keyword.other.use
+- source: warnings
+  scopes:
+    - entity.name.package
+- source: '::'
+  scopes:
+    - punctuation.separator.resolution
+- source: register
+  scopes:
+    - entity.name.package
+  scopesEnd:
+    - meta.import
+- source: '}'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: BEGIN
+  scopes:
+    - meta.function
+    - entity.name.function
+- source: '{'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: use
+  scopesBegin:
+    - meta.import
+  scopes:
+    - keyword.other.use
+- source: Foo
+  scopes:
+    - entity.name.package
+- source: sub
+  scopes:
+    - storage.type.sub
+- source: '{'
+  scopes:
+    - punctuation.section.block.function
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: '2'
+  scopes:
+    - constant.numeric.decimal
+- source: '}'
+  scopes:
+    - punctuation.section.block.function
+  scopesEnd:
+    - meta.import
+- source: '}'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: x
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: use
+  scopesBegin:
+    - meta.import
+  scopes:
+    - keyword.other.use
+- source: Foo
+  scopes:
+    - entity.name.package
+- source: '{'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: a
+  scopes:
+    - constant.other.key
+- source: '=>'
+  scopes:
+    - keyword.operator.comparison
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: '}'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: ''''
+  scopesBegin:
+    - string.quoted.single
+  scopes:
+    - punctuation.definition.string.begin
+- source: b
+- source: ''''
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.single
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+  scopesEnd:
+    - meta.import
+- source: Internals'SvREFCNT
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: $glob
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: print
+  scopes:
+    - support.function
+- source: Foo'Bar'baz
+- source: (
+  scopes:
+    - punctuation.section.scope.begin
+- source: )
+  scopes:
+    - punctuation.section.scope.end
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: ''''
+  scopesBegin:
+    - string.quoted.single
+  scopes:
+    - punctuation.definition.string.begin
+- source: string
+- source: ''''
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.single
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' neither of them'
+  scopesEnd:
+    - comment.line.number-sign
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: '%'
+  scopesBegin:
+    - variable.other.readwrite.global.hash
+  scopes:
+    - punctuation.definition.variable
+- source: options
+  scopesEnd:
+    - variable.other.readwrite.global.hash
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: (
+  scopes:
+    - punctuation.section.parens
+- source: package
+  scopes:
+    - constant.other.key
+- source: '=>'
+  scopes:
+    - keyword.operator.comparison
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: used
+  scopes:
+    - constant.other.key
+- source: '=>'
+  scopes:
+    - keyword.operator.comparison
+- source: '2'
+  scopes:
+    - constant.numeric.decimal
+- source: )
+  scopes:
+    - punctuation.section.parens
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: options
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '{'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: package
+  scopes:
+    - constant.other.key
+- source: '}'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: object
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '->'
+  scopes:
+    - keyword.operator.comparison
+- source: package
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: ' reuse '
+- source: '5'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: use
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '5'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: x
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement

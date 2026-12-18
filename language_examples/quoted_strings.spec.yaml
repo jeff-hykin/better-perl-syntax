@@ -1,0 +1,317 @@
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' escaped delimiters in q strings'
+  scopesEnd:
+    - comment.line.number-sign
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: cruft
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: 'q{'
+  scopesBegin:
+    - string.quoted.other.q-brace
+  scopes:
+    - punctuation.definition.string.begin
+- source: '])'
+- source: '\}'
+  scopes:
+    - constant.character.escape
+- source: ',.''";'
+- source: '}'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-brace
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: '@'
+  scopesBegin:
+    - variable.other.readwrite.global.array
+  scopes:
+    - punctuation.definition.variable
+- source: all
+  scopesEnd:
+    - variable.other.readwrite.global.array
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: (
+  scopes:
+    - punctuation.section.parens
+- source: q(
+  scopesBegin:
+    - string.quoted.other.q-paren
+  scopes:
+    - punctuation.definition.string.begin
+- source: a
+- source: \)
+  scopes:
+    - constant.character.escape
+- source: b
+- source: )
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-paren
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: 'q['
+  scopesBegin:
+    - string.quoted.other.q-bracket
+  scopes:
+    - punctuation.definition.string.begin
+- source: a
+- source: '\]'
+  scopes:
+    - constant.character.escape
+- source: b
+- source: ']'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-bracket
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: q<
+  scopesBegin:
+    - string.quoted.other.q-ltgt
+  scopes:
+    - punctuation.definition.string.begin
+- source: a
+- source: \>
+  scopes:
+    - constant.character.escape
+- source: b
+- source: '>'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-ltgt
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: q/
+  scopesBegin:
+    - string.quoted.other.q
+  scopes:
+    - punctuation.definition.string.begin
+- source: a
+- source: \/
+  scopes:
+    - constant.character.escape
+- source: b
+- source: /
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: q!
+  scopesBegin:
+    - string.quoted.other.q
+  scopes:
+    - punctuation.definition.string.begin
+- source: a
+- source: \!
+  scopes:
+    - constant.character.escape
+- source: b
+- source: '!'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: 'q{'
+  scopesBegin:
+    - string.quoted.other.q-brace
+  scopes:
+    - punctuation.definition.string.begin
+- source: 'a '
+- source: '{'
+- source: b
+- source: '}'
+- source: ' c'
+- source: '}'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-brace
+- source: ','
+  scopes:
+    - punctuation.separator.comma
+- source: 'q{'
+  scopesBegin:
+    - string.quoted.other.q-brace
+  scopes:
+    - punctuation.definition.string.begin
+- source: a
+- source: \\
+  scopes:
+    - constant.character.escape
+- source: '}'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-brace
+- source: )
+  scopes:
+    - punctuation.section.parens
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: after
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' brackets on the line after the operator'
+  scopesEnd:
+    - comment.line.number-sign
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: raw
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: q
+  scopes:
+    - string.quoted.other.q
+    - punctuation.definition.string.begin
+- source: '    {'
+  scopesBegin:
+    - string.quoted.other.q-brace
+  scopes:
+    - punctuation.definition.string.begin
+- source: a $b
+- source: '}'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-brace
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: text
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: qq
+  scopes:
+    - string.quoted.other.q
+    - punctuation.definition.string.begin
+- source: '    {'
+  scopesBegin:
+    - string.quoted.other.qq-brace
+  scopes:
+    - punctuation.definition.string.begin
+- source: 'a '
+- source: $
+  scopesBegin:
+    - variable.other.predefined
+  scopes:
+    - punctuation.definition.variable
+- source: b
+  scopesEnd:
+    - variable.other.predefined
+- source: '}'
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.qq-brace
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: my
+  scopes:
+    - storage.modifier.my
+- source: '@'
+  scopesBegin:
+    - variable.other.readwrite.global.array
+  scopes:
+    - punctuation.definition.variable
+- source: words
+  scopesEnd:
+    - variable.other.readwrite.global.array
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: qw
+  scopes:
+    - string.quoted.other.q
+    - punctuation.definition.string.begin
+- source: '    ('
+  scopesBegin:
+    - string.quoted.other.q-paren
+  scopes:
+    - punctuation.definition.string.begin
+- source: ' a b '
+- source: )
+  scopes:
+    - punctuation.definition.string.end
+  scopesEnd:
+    - string.quoted.other.q-paren
+- source: ;
+  scopes:
+    - punctuation.terminator.statement

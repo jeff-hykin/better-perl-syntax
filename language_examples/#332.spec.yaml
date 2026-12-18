@@ -2,14 +2,16 @@
   scopes:
     - support.function
 - source: /
-  scopes:
-    - punctuation.section.regexp
-- source: '"'
-  scopes:
+  scopesBegin:
     - string.regexp
+  scopes:
+    - punctuation.definition.string
+- source: '"'
 - source: /
   scopes:
-    - punctuation.section.regexp
+    - punctuation.definition.string
+  scopesEnd:
+    - string.regexp
 - source: ','
   scopes:
     - punctuation.separator.comma

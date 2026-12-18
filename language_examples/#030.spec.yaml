@@ -6,12 +6,9 @@
 - source: x
   scopesEnd:
     - variable.other.readwrite.global
-- source: /
-  scopesBegin:
-    - punctuation.section.regexp
-- source: /
-  scopesEnd:
-    - punctuation.section.regexp
+- source: //
+  scopes:
+    - keyword.operator.logical
 - source: '='
   scopes:
     - keyword.operator.assignment

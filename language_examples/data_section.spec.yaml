@@ -1,0 +1,62 @@
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' the text after __END__ is data, except for the POD in it (overview.pl has an example of __DATA__)'
+  scopesEnd:
+    - comment.line.number-sign
+- source: print
+  scopes:
+    - support.function
+- source: while
+  scopes:
+    - keyword.control
+- source: <
+  scopesBegin:
+    - meta.readline
+  scopes:
+    - punctuation.separator.readline
+- source: DATA
+  scopes:
+    - support.function
+- source: '>'
+  scopes:
+    - punctuation.separator.readline
+  scopesEnd:
+    - meta.readline
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: __END__
+  scopes:
+    - constant.language
+- source: apples 2
+  scopesBegin:
+    - string.unquoted.data
+- source: 'my $pears = 3; # B<not> code, a comment or POD'
+- source: '=head1'
+  scopesBegin:
+    - comment.block.documentation
+  scopes:
+    - storage.type.class.pod
+- source: Fruit Salad
+  scopes:
+    - variable.other.pod
+- source: 'Serve '
+- source: B<
+  scopesBegin:
+    - entity.name.type.instance.pod
+- source: cold
+  scopes:
+    - markup.bold.pod
+- source: '>'
+  scopesEnd:
+    - entity.name.type.instance.pod
+- source: .
+- source: '=cut'
+  scopes:
+    - storage.type.class.pod
+  scopesEnd:
+    - comment.block.documentation
+- source: kiwis 4

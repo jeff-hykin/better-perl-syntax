@@ -42,13 +42,13 @@
     - support.function
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: polls
   scopesEnd:
     - meta.control.evaluation
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: )
   scopes:
     - punctuation.section.parens.control

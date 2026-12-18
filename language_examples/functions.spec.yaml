@@ -72,10 +72,11 @@
   scopesBegin:
     - meta.control.body
     - string.regexp.replace
+    - punctuation.definition.string
   scopes:
     - support.function
 - source: /
-  scopes:
+  scopesEnd:
     - punctuation.definition.string
 - source: a-z
 - source: /
@@ -198,12 +199,12 @@
     - storage.modifier.my
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: parms
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: '='
   scopes:
     - keyword.operator.assignment
@@ -227,13 +228,13 @@
 - source: '@'
   scopesBegin:
     - meta.control.evaluation
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: parms
   scopesEnd:
     - meta.control.evaluation
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: )
   scopes:
     - punctuation.section.parens.control
@@ -244,10 +245,11 @@
   scopesBegin:
     - meta.control.body
     - string.regexp.replace
+    - punctuation.definition.string
   scopes:
     - support.function
 - source: /
-  scopes:
+  scopesEnd:
     - punctuation.definition.string
 - source: a-z
 - source: /
@@ -269,16 +271,20 @@
 - source: wantarray
   scopes:
     - support.function
-- source: ' ? '
+- source: '?'
+  scopes:
+    - keyword.operator
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: parms
   scopesEnd:
-    - variable.other.readwrite.global
-- source: ' : '
+    - variable.other.readwrite.global.array
+- source: ':'
+  scopes:
+    - keyword.operator
 - source: $
   scopesBegin:
     - variable.other.readwrite.global
@@ -357,10 +363,10 @@
   scopesBegin:
     - meta.control.evaluation
   scopes:
-    - entity.name.function.call
+    - support.function
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: $
   scopesBegin:
     - variable.other.readwrite.global
@@ -373,18 +379,21 @@
   scopes:
     - keyword.operator.assignment
 - source: <
+  scopesBegin:
+    - meta.readline
   scopes:
     - punctuation.separator.readline
 - source: STDIN
   scopes:
-    - meta.readline
     - support.function
 - source: '>'
   scopes:
     - punctuation.separator.readline
+  scopesEnd:
+    - meta.readline
 - source: )
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
   scopesEnd:
     - meta.control.evaluation
 - source: )
@@ -414,11 +423,11 @@
   scopes:
     - keyword.operator.comparison
 - source: /
-  scopes:
-    - punctuation.section.regexp
-- source: ^
   scopesBegin:
     - string.regexp
+  scopes:
+    - punctuation.definition.string
+- source: ^
   scopes:
     - keyword.control.anchor.regexp
 - source: '['
@@ -433,13 +442,13 @@
   scopes:
     - punctuation.definition.character-class.regexp
   scopesEnd:
-    - string.regexp
     - constant.other.character-class.set.regexp
 - source: /
   scopes:
-    - punctuation.section.regexp
+    - punctuation.definition.string
   scopesEnd:
     - meta.control.evaluation
+    - string.regexp
 - source: )
   scopes:
     - punctuation.section.parens.control
@@ -517,14 +526,16 @@
   scopes:
     - punctuation.section.block.function
 - source: '&'
+  scopesBegin:
+    - entity.name.function.call
   scopes:
-    - keyword.operator.bitwise
+    - punctuation.definition.function
 - source: foo
-  scopes:
+  scopesEnd:
     - entity.name.function.call
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: '1'
   scopes:
     - constant.numeric.decimal
@@ -542,7 +553,7 @@
     - constant.numeric.decimal
 - source: )
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: ;
   scopes:
     - punctuation.terminator.statement
@@ -610,17 +621,19 @@
   scopesEnd:
     - comment.line.number-sign
 - source: '&'
+  scopesBegin:
+    - entity.name.function.call
   scopes:
-    - keyword.operator.bitwise
+    - punctuation.definition.function
 - source: foo
-  scopes:
+  scopesEnd:
     - entity.name.function.call
 - source: (
-  scopesBegin:
-    - punctuation.section.arguments
+  scopes:
+    - punctuation.section.scope.begin
 - source: )
-  scopesEnd:
-    - punctuation.section.arguments
+  scopes:
+    - punctuation.section.scope.end
 - source: ;
   scopes:
     - punctuation.terminator.statement
@@ -633,9 +646,13 @@
   scopesEnd:
     - comment.line.number-sign
 - source: '&'
+  scopesBegin:
+    - entity.name.function.call
   scopes:
-    - keyword.operator.bitwise
+    - punctuation.definition.function
 - source: foo
+  scopesEnd:
+    - entity.name.function.call
 - source: ;
   scopes:
     - punctuation.terminator.statement
@@ -666,7 +683,7 @@
     - keyword.other.use
 - source: 5.16.0
   scopes:
-    - entity.name.package
+    - constant.numeric.version
 - source: ;
   scopes:
     - punctuation.terminator.statement
@@ -731,7 +748,7 @@
     - constant.numeric.decimal
 - source: if
   scopes:
-    - keyword.control.if
+    - keyword.control
 - source: $
   scopesBegin:
     - variable.other.readwrite.global
@@ -751,10 +768,10 @@
     - punctuation.terminator.statement
 - source: return
   scopes:
-    - entity.name.function.call
+    - keyword.control
 - source: (
   scopes:
-    - punctuation.section.arguments
+    - punctuation.section.parens
 - source: $
   scopesBegin:
     - variable.other.readwrite.global
@@ -790,11 +807,11 @@
   scopes:
     - constant.numeric.decimal
 - source: )
-  scopes:
+  scopesBegin:
     - punctuation.section.parens
 - source: )
-  scopes:
-    - punctuation.section.arguments
+  scopesEnd:
+    - punctuation.section.parens
 - source: ;
   scopes:
     - punctuation.terminator.statement
@@ -850,12 +867,12 @@
     - punctuation.separator.comma
 - source: '@'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
   scopes:
     - punctuation.definition.variable
 - source: c
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.array
 - source: )
   scopes:
     - punctuation.section.parameters
@@ -1051,7 +1068,9 @@
 - source: ','
   scopes:
     - punctuation.separator.comma
-- source: ' @'
+- source: '@'
+  scopes:
+    - variable.other.readwrite.global.prototype
 - source: )
   scopes:
     - punctuation.section.parameters
@@ -1097,12 +1116,12 @@
     - punctuation.separator.comma
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: inputs
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: )
   scopes:
     - punctuation.section.parameters
@@ -1173,12 +1192,12 @@
     - support.function
 - source: '%'
   scopesBegin:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
   scopes:
     - punctuation.definition.variable
 - source: inputs
   scopesEnd:
-    - variable.other.readwrite.global
+    - variable.other.readwrite.global.hash
 - source: ;
   scopes:
     - punctuation.terminator.statement

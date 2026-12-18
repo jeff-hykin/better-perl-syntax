@@ -1,0 +1,464 @@
+- source: '#'
+  scopesBegin:
+    - comment.line.number-sign
+  scopes:
+    - punctuation.definition.comment
+- source: ' Shifts by a constant, which look like the start of a heredoc when there is no space behind the "<<".'
+  scopesEnd:
+    - comment.line.number-sign
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: flags
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: 'READ '
+- source: '|'
+  scopes:
+    - keyword.operator.bitwise
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: WRITE
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: flags
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: x
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: READ
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: flags
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: (
+  scopes:
+    - punctuation.section.parens
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: x
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: +
+  scopes:
+    - keyword.operator.arithmetic
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: )
+  scopes:
+    - punctuation.section.parens
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: READ
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: flags
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: bits
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '{'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: x
+  scopes:
+    - constant.other.key
+- source: '}'
+  scopes:
+    - punctuation.section.curly-brackets
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: READ
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: flags
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: ' READ'
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: flags
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: '2'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: flags
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <=
+  scopesEnd:
+    - keyword.operator.comparison
+- source: ' READ'
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: flags
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: READ
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: flags
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: x
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: 'READ '
+- source: '|'
+  scopes:
+    - keyword.operator.bitwise
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: 'Foo::bar'
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: WRITE
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: flags
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: (
+  scopes:
+    - punctuation.section.parens
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: x
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: +
+  scopes:
+    - keyword.operator.arithmetic
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: )
+  scopes:
+    - punctuation.section.parens
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: 'READ '
+- source: if
+  scopes:
+    - keyword.control
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: bits
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '['
+  scopes:
+    - punctuation.section.square-brackets
+- source: '0'
+  scopes:
+    - constant.numeric.decimal
+- source: ']'
+  scopes:
+    - punctuation.section.square-brackets
+- source: <
+  scopesBegin:
+    - keyword.operator.comparison
+- source: <
+  scopesEnd:
+    - keyword.operator.comparison
+- source: READ
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: print
+  scopes:
+    - support.function
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: handle
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+  scopes:
+    - punctuation.definition.heredoc
+- source: END
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: 'a heredoc for '
+  scopesBegin:
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: x
+  scopesEnd:
+    - string.unquoted.heredoc
+    - variable.other.readwrite.global
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: print
+  scopesBegin:
+    - support.function
+- source: STDERR
+  scopesEnd:
+    - support.function
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+  scopes:
+    - punctuation.definition.heredoc
+- source: END
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: another one
+  scopes:
+    - string.unquoted.heredoc
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: 'Foo::show '
+- source: '<<'
+  scopesBegin:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+  scopes:
+    - punctuation.definition.heredoc
+- source: END
+  scopesEnd:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
+- source: and one more
+  scopes:
+    - string.unquoted.heredoc
+- source: END
+  scopes:
+    - punctuation.definition.string
+    - string.unquoted.heredoc
+- source: $
+  scopesBegin:
+    - variable.other.readwrite.global
+  scopes:
+    - punctuation.definition.variable
+- source: x
+  scopesEnd:
+    - variable.other.readwrite.global
+- source: '='
+  scopes:
+    - keyword.operator.assignment
+- source: '1'
+  scopes:
+    - constant.numeric.decimal
+- source: ;
+  scopes:
+    - punctuation.terminator.statement
