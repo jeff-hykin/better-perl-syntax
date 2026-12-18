@@ -5,6 +5,7 @@ require 'pathname'
 
 require 'ruby_grammar_builder'
 require_relative './tokens.rb'
+require_relative './gates.rb'
 
 # 
 # 
@@ -186,7 +187,10 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
         # then, after the range is found, it starts to figure out what kind of number/constant it is
         # it does this by matching one of the includes
         return Pattern.new(
-            match: lookBehindToAvoid(/\w/).then(/(?:(?<!\.)\.)?\d/).zeroOrMoreOf(valid_character),
+            # starts with a lookahead for the first character, because Oniguruma can't skip ahead to it by itself behind a lookbehind
+            # names the ASCII digits there instead of "\d", because Oniguruma only skips ahead to ASCII characters, and Perl's numbers
+            # have no other digits
+            match: lookAheadFor(/[.0-9]/).lookBehindToAvoid(/\w/).then(/(?:(?<!\.)\.)?\d/).zeroOrMoreOf(valid_character),
             includes: [
                 PatternRange.new(
                     start_pattern: lookAheadFor(/./),
@@ -280,19 +284,37 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
 # Contexts
 #
 #
+    # The order of the rules only decides which one wins where two of them match at the same place. Rules that can't, like keywords
+    # that are different words, can stand in any order, and the gates below use that to group rules by what they start with. So before
+    # moving a rule into another gate, check that it can't match at the same place as any rule it passes on the way.
+    #
+    # no word is running here, so one can start
+    word_start = "(?<![a-zA-Z0-9_])"
+    # the start of a line, or of a statement behind another one
+    statement_start = "(?:^|(?<=[{};:]))"
+    # in front of the quote-like operators: not a method, a part of a package name, or a variable
+    quote_like = "\\b(?<!->|::|[$@%&])"
     grammar[:$initial_context] = [
-            # has to come before everything that matches words, because "=>" also quotes keywords, builtins and quote-like operators
-            :word_before_fat_comma,
             :hash_subscript,
             # has to come before the rest, because a method can have the name of any keyword, builtin or quote-like operator
             :method_call,
-            :newer_keywords,
-            :moose_keywords,
-            :using_statement,
-            :control_flow,
-            :function_definition,
-            :storage_declares,
-            :label,
+            # the keywords that are one match, which the tokenizer takes in one step
+            gate("",
+                # has to come before everything that matches words, because "=>" also quotes keywords, builtins and quote-like operators
+                # can stand behind the subscripts and methods above, which start with other characters
+                # shares the regex of this gate, because both can start at any character, and the WebAssembly tokenizer tries each such
+                # regex at every character of a line
+                :word_before_fat_comma,
+                gate("(?=[acdfilmost])#{word_start}", :newer_keywords, :storage_declares),
+                gate("^(?=\\s*+[abcehorsw])", :moose_keywords),
+            ),
+            # the keywords that start a range
+            gate("",
+                gate("(?=[cfmrsu])#{word_start}", :newer_keyword_statements, :using_statement, :function_definition),
+                gate("#{statement_start}(?=\\s*+[efiw])", :control_flow),
+                # has to come after "sub" and "my", which can't be labels
+                gate("^(?=\\s*+[a-zA-Z_][a-zA-Z0-9_]*+\\s*+:)", :label),
+            ),
             :numbers,
             :inline_regex,
             :multiline_regex,
@@ -302,79 +324,49 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
             :block_comment,
             # has to come before the variables, because it looks at the one in front of the "%"
             :modulus,
-            :variable,
-            # not part of :variable, because strings and regexes include that, and hashes don't interpolate
-            :hash_variable,
-            :typeglob,
-            :ampersand_name,
+            gate("(?=[$@%*&])",
+                :variable,
+                # not part of :variable, because strings and regexes include that, and hashes don't interpolate
+                :hash_variable,
+                :typeglob,
+                :ampersand_name,
+            ),
             :old_package_separator,
             :stat_filehandle,
 
             # all the originals from "modified.tmLanguage.json"
-            :match_operator,
-            :substitution,
-            :transliteration,
-            :anon_pattern_8,
-            :anon_pattern_9,
-            :anon_pattern_10,
-            :anon_pattern_11,
+            gate("(?=[mqsty])#{quote_like}", :match_operator, :substitution, :transliteration),
+            # the ones that are one match
+            gate("",
+                # has to come before the keywords, because the braces of ${ name } quote them
+                gate("(?<=\\{)", :anon_pattern_8),
+                gate("^(?=\\s*+[ABCDEIU])", :anon_pattern_11),
+                gate("(?=-)", :anon_pattern_18),
+                gate("(?=[_a-z])#{word_start}", :anon_pattern_10, :anon_pattern_14, :anon_pattern_16, :anon_pattern_17, :anon_pattern_19, :operator_alone),
+                gate("(?=[<=\\-])", :anon_pattern_20),
+            ),
+            # the leading tabs, outside of a gate, because most lines start with them
             :anon_pattern_12,
-            :anon_pattern_14,
-            :anon_pattern_15,
-            :anon_pattern_16,
-            :anon_pattern_17,
-            :anon_pattern_18,
-            :anon_pattern_19,
-            :anon_pattern_20,
-            :heredoc_marker,
-            :heredoc_text,
+            gate("(?=[_p])#{word_start}", :anon_pattern_9, :anon_pattern_15),
+            gate("(?=<)", :heredoc_marker),
+            # looks for any "<<" on the line once for all heredocs, because that reads the whole line
+            gate("(?=\\n\\Z(?<=<<.*\\n))", :heredoc_text),
             # has to come after the heredocs, because their text also starts at the end of a line
+            # outside of the gate below, because it starts at the end of every fourth line, and a gate takes the tokenizer two more steps
             :regex_on_next_line,
-            :quote_like_on_next_line,
-            # has to come after the others, because their lines can end with a word, too
-            :division_on_next_line,
+            gate("(?=\\n)(?<=[\\w)\\]\\s])",
+                :quote_like_on_next_line,
+                # has to come after the others, because their lines can end with a word, too
+                :division_on_next_line,
+            ),
             # only for the heredocs that :heredoc_marker leaves out
-            :anon_pattern_21,
-            :anon_pattern_22,
-            :anon_pattern_23,
-            :anon_pattern_24,
-            :anon_pattern_25,
-            :anon_pattern_26,
-            :anon_pattern_27,
-            :anon_pattern_28,
-            :anon_pattern_29,
-            :anon_pattern_30,
-            :anon_pattern_31,
-            :anon_pattern_32,
-            :anon_pattern_33,
-            :anon_pattern_34,
-            :anon_pattern_35,
-            :anon_pattern_36,
-            :anon_pattern_37,
-            :anon_pattern_38,
-            :anon_pattern_39,
-            :anon_pattern_40,
-            :anon_pattern_41,
-            :anon_pattern_42,
-            :anon_pattern_43,
-            :anon_pattern_44,
-            :anon_pattern_45,
+            gate("(?=<)", *(21..42).map { |number| :"anon_pattern_#{number}" }),
+            # the quotes, outside of a gate, because they are frequent, and a gate takes the tokenizer two more steps
             :anon_pattern_46,
-            :anon_pattern_47,
             :anon_pattern_48,
             :anon_pattern_49,
-            :anon_pattern_50,
-            :anon_pattern_51,
-            :anon_pattern_52,
-            :anon_pattern_53,
-            :anon_pattern_54,
-            :anon_pattern_55,
-            :anon_pattern_56,
-            :anon_pattern_57,
-            :anon_pattern_58,
-            :anon_pattern_59,
-            :anon_pattern_60,
-            :anon_pattern_61,
+            # the quote-like operators q, qq, qw and qx
+            gate("(?=q)", *[43, 44, 45, 47, *50..61].map { |number| :"anon_pattern_#{number}" }),
             :anon_pattern_62,
             :anon_pattern_63,
             :anon_pattern_65,
@@ -417,7 +409,8 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
     grammar[:block_comment] = PatternRange.new(
         tag_as: "comment.block.documentation.perl",
         start_pattern: Pattern.new(
-            match: /^(?==[a-zA-Z]+)/,
+            # starts with a lookahead for the first character, for the same reason as the version numbers
+            match: /(?==)^(?==[a-zA-Z]+)/,
         ),
         end_pattern: Pattern.new(
             match: /^(?:=cut\b.*$)/,
@@ -519,7 +512,7 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
             }] },
             # starts with a lookahead for the first character, because Oniguruma can't skip ahead to it by itself behind a lookbehind
             Pattern.new(
-                match: /(?=[v\d])(?<![\w$@%&>:.])(?:v\d+(?:\.\d[\d_]*)+|\d+(?:\.\d[\d_]*){2,})(?![\w.])/,
+                match: /(?=[v0-9])(?<![\w$@%&>:.])(?:v\d+(?:\.\d[\d_]*)+|\d+(?:\.\d[\d_]*){2,})(?![\w.])/,
                 tag_as: "constant.numeric.version",
             ),
             numeric_constant(separator:"_"),
@@ -664,7 +657,6 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
     #
     # m, qr, s and tr
     #
-        quote_like = "\\b(?<!->|::|[$@%&])"
         # only allows spaces in front of the common delimiters, because things like "m - 1" are code
         delimiter = "(?:\\s+(?=[/!|'\"]))?([^\\s\\w()\\[\\]{}<>])"
         # the text up to the delimiter in the given group, which doesn't count behind a backslash
@@ -878,11 +870,15 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
             legacy_rules.values_at(*numbers.map { |n| "anon_pattern_#{n}" })
                 .map { |rule| rule.merge("begin" => rule["begin"].sub(/\A(?:\(\?<!->\))?\\bq[qwx]?\??\\s\*/) { "\\G\\s*" }) }
         end
-        grammar[:quote_like_on_next_line] = {
+        grammar[:operator_alone] = {
             patterns: [
                 *regex_operators.map { |name, scope| operator_alone[name, scope] },
                 operator_alone["s|tr|y", substitution],
                 { match: "(?=q[qwx]?\\s*$)(?<=#{before_operator})q[qwx]?", name: "string.quoted.other.q.perl punctuation.definition.string.begin.perl" },
+            ]
+        }
+        grammar[:quote_like_on_next_line] = {
+            patterns: [
                 *regex_operators.map { |name, scope| on_next_line[name, regex_in_brackets[nil, scope]] },
                 on_next_line["s", [substitution_in_brackets[nil], *substitution_on_one_line[nil]], any_delimiter],
                 on_next_line["tr|y", [transliteration_in_brackets[nil], transliteration_on_one_line[nil]], any_delimiter],
@@ -1144,6 +1140,12 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                 match: not_in_a_name.then(/(?:any|all)(?=\s*\{)/),
                 tag_as: "support.function",
             ),
+            Pattern.new(
+                match: /(?<=[\s)\]}])isa(?=\s+[a-zA-Z_$(:])/,
+                tag_as: "keyword.operator.alias.isa",
+            ),
+        ]
+        grammar[:newer_keyword_statements] = [
             # goes on to the block, the ";" or the value, to take the attributes in between, like :isa(Base) and :param
             PatternRange.new(
                 start_pattern: not_in_a_name.then(
@@ -1160,10 +1162,6 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
                 start_pattern: Pattern.new(match: not_in_a_name.then(/field(?=\s+[$@%]\w)/), tag_as: "storage.modifier"),
                 end_pattern: lookAheadFor(/[;{=]|\/\/=|\|\|=/).or(/$/),
                 includes: [ attribute, :$initial_context ],
-            ),
-            Pattern.new(
-                match: /(?<=[\s)\]}])isa(?=\s+[a-zA-Z_$(:])/,
-                tag_as: "keyword.operator.alias.isa",
             ),
         ]
     #
@@ -1222,8 +1220,9 @@ grammar = Grammar.fromTmLanguage("./main/modified.tmLanguage.json")
         end
         # see https://perldoc.perl.org/perlop.html#Quote-and-Quote-like-Operators
         quote_like_operators = %w[qq qw q m qr s tr y]
+        # starts with a lookahead for the first character, for the same reason as the version numbers
         grammar[:function_call] = arguments_behind[
-            Pattern.new(match: @variable, tag_as: "entity.name.function.call", word_cannot_be_any_of: quote_like_operators).then(std_space)
+            lookAheadFor(/[a-zA-Z_]/).then(match: @variable, tag_as: "entity.name.function.call", word_cannot_be_any_of: quote_like_operators).then(std_space)
         ]
         # starts at the arrow, because the rules for quote-like operators would otherwise take "->q" first
         arrow_and_package = arrow.then(/\s*(?:[a-zA-Z_][a-zA-Z0-9_]*::)*/)

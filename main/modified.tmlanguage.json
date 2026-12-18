@@ -86,7 +86,7 @@
 			"name": "meta.function.perl"
 		},
 		"anon_pattern_12": {
-			"begin": "^(?=(\\t| {4}))",
+			"begin": "(?=[\\t ])^(?=(\\t| {4}))",
 			"end": "(?=[^\\t\\s])",
 			"name": "meta.leading-tabs",
 			"patterns": [
