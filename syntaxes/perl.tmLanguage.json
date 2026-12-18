@@ -13,34 +13,54 @@
   ],
   "patterns": [
     {
-      "include": "#word_before_fat_comma"
-    },
-    {
       "include": "#hash_subscript"
     },
     {
       "include": "#method_call"
     },
     {
-      "include": "#newer_keywords"
+      "match": "(?:(?:(?:\\s*+)((?<![\\w$@%&*:])-?(?!\\d)\\w+(?=\\s*=>)))|(?=[acdfilmost])(?<![a-zA-Z0-9_])(?:(?:((?<![a-zA-Z0-9_:$@%&])(?:(?:try|catch|finally|defer)(?=\\s*(?:\\{|$))|catch(?=\\s*\\(.*\\)\\s*(?:\\{|$)))))|(?:((?<![a-zA-Z0-9_:$@%&])(?:(?:any|all)(?=\\s*\\{))))|(?:((?<=[\\s)\\]}])isa(?=\\s+[a-zA-Z_$(:])))|(?:(\\b(?:my|our|local|state)\\b)))|^(?=\\s*+[abcehorsw])(?:(?:(?:^\\s*)(has|extends|with|before|after|around|override|augment|requires|excludes|subtype|coerce|enum)(?=\\s+(?:['\"\\[$]|qw\\b|\\w+\\s*=>)))))",
+      "captures": {
+        "1": {
+          "name": "constant.other.key.perl"
+        },
+        "2": {
+          "name": "keyword.control.perl"
+        },
+        "3": {
+          "name": "support.function.perl"
+        },
+        "4": {
+          "name": "keyword.operator.alias.isa.perl"
+        },
+        "5": {
+          "name": "storage.modifier.$5.perl"
+        },
+        "6": {
+          "name": "support.function.perl"
+        }
+      }
     },
     {
-      "include": "#moose_keywords"
-    },
-    {
-      "include": "#using_statement"
-    },
-    {
-      "include": "#control_flow"
-    },
-    {
-      "include": "#function_definition"
-    },
-    {
-      "include": "#storage_declares"
-    },
-    {
-      "include": "#label"
+      "begin": "(?=(?:(?=[cfmrsu])(?<![a-zA-Z0-9_])(?:(?:(?<![a-zA-Z0-9_:$@%&])(class|role)(?:\\s+)([a-zA-Z_]\\w*(?:::\\w+)*)(?=\\s*(?:[;{]|:(?!:)|$)|\\s+v?\\d))|(?:(?<![a-zA-Z0-9_:$@%&])(?:field(?=\\s+[$@%]\\w)))|(?:(?:((?<![\\w$@%&*:>-])use\\b)(?:(?>\\s+)+?|\\b|(?<=\\W)|(?=\\W)|\\A|\\Z)(?:(v?\\d[\\w.]*)|([\\w\\.]+))))|(?:((?:(?:(?<![a-zA-Z0-9_])(?:sub)(?![a-zA-Z0-9_]))|(?:(?<![a-zA-Z0-9_:$@%&])(?:method(?=\\s+[a-zA-Z_]\\w*\\s*(?:[;{(]|:(?!:)|$)|\\s*\\{)))))(?:(?>\\s+)+?|\\b|(?<=\\W)|(?=\\W)|\\A|\\Z)((?:(?<![a-zA-Z0-9_])(?:[a-zA-Z_][a-zA-Z0-9_]*)(?![a-zA-Z0-9_]))?)))|(?:^|(?<=[{};:]))(?=\\s*+[efiw])(?:(?:(?:(?:^|(?<=[{};:]))\\s*+)((?<![a-zA-Z0-9_])(?:if)(?![a-zA-Z0-9_]))(?:\\s*+)(?=\\(|$))|(?:(?:(?:^|(?<=[{};:]))\\s*+)((?<![a-zA-Z0-9_])(?:elsif)(?![a-zA-Z0-9_]))(?:\\s*+)(?=\\(|$))|(?:(?:(?:^|(?<=[{};:]))\\s*+)((?<![a-zA-Z0-9_])(?:else)(?![a-zA-Z0-9_]))(?:\\s*+)(?=\\{|$))|(?:(?:(?:^|(?<=[{};:]))\\s*+)((?<![a-zA-Z0-9_])(?:while)(?![a-zA-Z0-9_]))(?:\\s*+)(?=\\(|$))|(?:(?:(?:^|(?<=[{};:]))\\s*+)((?<![a-zA-Z0-9_])(?:for)(?![a-zA-Z0-9_]))(?:\\s*+)(?=\\(|$|(?:my|our|state)\\b|\\\\?\\$\\w+\\s*\\()))|^(?=\\s*+[a-zA-Z_][a-zA-Z0-9_]*+\\s*+:)(?:(?:(?:^(?:(?>\\s+)+?|\\b|(?<=\\W)|(?=\\W)|\\A|\\Z)(?!(?:qq|qw|q|m|qr|s|tr|y):)((?<![a-zA-Z0-9_])(?:[a-zA-Z_][a-zA-Z0-9_]*)(?![a-zA-Z0-9_]))\\b(?:(?>\\s+)+?|\\b|(?<=\\W)|(?=\\W)|\\A|\\Z)(:(?!:)))))))",
+      "end": "(?!\\G)",
+      "patterns": [
+        {
+          "include": "#newer_keyword_statements"
+        },
+        {
+          "include": "#using_statement"
+        },
+        {
+          "include": "#function_definition"
+        },
+        {
+          "include": "#control_flow"
+        },
+        {
+          "include": "#label"
+        }
+      ]
     },
     {
       "include": "#numbers"
@@ -67,16 +87,198 @@
       "include": "#modulus"
     },
     {
-      "include": "#variable"
-    },
-    {
-      "include": "#hash_variable"
-    },
-    {
-      "include": "#typeglob"
-    },
-    {
-      "include": "#ampersand_name"
+      "match": "(?=[$@%*&])(?:(?:((?<=->|->\\s)(@(?:\\*|(?=[\\[{]))|\\$#\\*)))|(?:((\\$#)[+\\-](?!\\w)))|(?:((\\$)&(?![A-Za-z0-9_])))|(?:((\\$)`(?![A-Za-z0-9_])))|(?:((\\$)'(?![A-Za-z0-9_])))|(?:((\\$)\\+(?![A-Za-z0-9_])))|(?:((\\$)\"(?![A-Za-z0-9_])))|(?:((\\$)0(?![A-Za-z0-9_])))|(?:((\\$)(?:[_ab\\*\\.\\/\\|,\\\\;%=\\-~^?!\\$<>\\(\\)\\[\\]@]|#(?![{$])|:(?!:))(?![A-Za-z0-9_]|::\\w)))|(?:((\\$)[0-9]+(?![A-Za-z0-9_])))|(?:((\\$)([a-zA-Zx7f-xff\\$]|_(?=\\w)|::)([a-zA-Z0-9_x7f-xff\\$]|::)*(?:\\b|(?<=::))))|(?:((\\@|\\$#)([a-zA-Zx7f-xff\\$]|_(?=\\w)|::)([a-zA-Z0-9_x7f-xff\\$]|::)*(?:\\b|(?<=::))))|(?:((\\$\\{)(?:[a-zA-Z_x7f-xff\\$]|::)(?:[a-zA-Z0-9_x7f-xff\\$]|::)*(\\})))|(?:(([\\$\\@](#)?)[0-9_]\\b))|(?:(([\\$\\@]\\{)\\^\\w+(\\})))|(?:(\\$\\^[A-Z]))|(?:((\\$)(?=\\{)))|(?:((\\@|\\$#)(?=\\$*\\{)))|(?:((?<=->|->\\s)(%(?:\\*|(?=[\\[{])))))|(?:((%)([a-zA-Zx7f-xff\\$]|_(?=\\w)|::)([a-zA-Z0-9_x7f-xff\\$]|::)*(?:\\b|(?<=::))))|(?:((%)(?:[+\\-!](?![\\w$@%&(\\[{\\\\.])|\\^[A-Z]\\b)))|(?:((@)[+\\-](?![\\w$@%&(\\\\.])))|(?:((@)\\^[A-Z](?=\\s*\\{)))|(?:((\\$)(?=\\s+\\{)))|(?:((@)(?=\\s+\\{)))|(?:((%)_\\b))|(?:((%)(?=\\{)))|(?:((?<=->|->\\s)(\\*(?:\\*|(?=\\{)))))|(?:((?=\\*)(?<!(?:^|[^\\w$@%&*>:-])(?:time|times|wait|wantarray|fork|getppid|getlogin|getpwent|getgrent|gethostent|getnetent|getprotoent|getservent|setpwent|setgrent|endpwent|endgrent|endhostent|endnetent|endprotoent|endservent|__FILE__|__LINE__|__PACKAGE__|__SUB__)\\s{0,200})(?<=(?:^|[^\\w\\s)\\]}\"'`]|(?:^|[^\\w$@%&*>:#])[a-z_]\\w{0,100}\\s)\\s{0,200})(\\*)(?:(?=\\{)|(?:[a-zA-Z_$]|::)(?:[\\w$]|::|'(?=[a-zA-Z_]))*)))|(?:((?=\\*)(?<!(?:^|[^\\w$@%&*>:-])(?:time|times|wait|wantarray|fork|getppid|getlogin|getpwent|getgrent|gethostent|getnetent|getprotoent|getservent|setpwent|setgrent|endpwent|endgrent|endhostent|endnetent|endprotoent|endservent|__FILE__|__LINE__|__PACKAGE__|__SUB__)\\s{0,200})(?<=(?:^|[^\\w\\s)\\]}\"'`]|(?:^|[^\\w$@%&*>:#])[a-z_]\\w{0,100}\\s)\\s{0,200})(\\*)(?:\\^[A-Z]|\\d+|[!\"%&'()+,\\-.\\/;<=>?@\\[\\]\\\\^`|~])(?=\\s|[;,)}{]|$)))|(?:((?=&)(?<!(?:^|[^\\w$@%&*>:-])(?:time|times|wait|wantarray|fork|getppid|getlogin|getpwent|getgrent|gethostent|getnetent|getprotoent|getservent|setpwent|setgrent|endpwent|endgrent|endhostent|endnetent|endprotoent|endservent|__FILE__|__LINE__|__PACKAGE__|__SUB__)\\s{0,200})(?<=(?:^|[^\\w\\s)\\]}\"'`]|(?:^|[^\\w$@%&*>:#])[a-z_]\\w{0,100}\\s)\\s{0,200})(&)(?:(?=\\$*\\{|\\$+(?:\\w|::))|(?:[a-zA-Z_]|::)(?:\\w|::)*))))",
+      "captures": {
+        "1": {
+          "name": "variable.other.readwrite.global.array.perl"
+        },
+        "2": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "3": {
+          "name": "variable.other.readwrite.global.array.perl"
+        },
+        "4": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "5": {
+          "name": "variable.other.regexp.match.perl"
+        },
+        "6": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "7": {
+          "name": "variable.other.regexp.pre-match.perl"
+        },
+        "8": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "9": {
+          "name": "variable.other.regexp.post-match.perl"
+        },
+        "10": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "11": {
+          "name": "variable.other.regexp.last-paren-match.perl"
+        },
+        "12": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "13": {
+          "name": "variable.other.readwrite.list-separator.perl"
+        },
+        "14": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "15": {
+          "name": "variable.other.predefined.program-name.perl"
+        },
+        "16": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "17": {
+          "name": "variable.other.predefined.perl"
+        },
+        "18": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "19": {
+          "name": "variable.other.subpattern.perl"
+        },
+        "20": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "21": {
+          "name": "variable.other.readwrite.global.perl"
+        },
+        "22": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "25": {
+          "name": "variable.other.readwrite.global.array.perl"
+        },
+        "26": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "29": {
+          "name": "variable.other.readwrite.global.perl"
+        },
+        "30": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "31": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "32": {
+          "name": "variable.other.readwrite.global.special.perl"
+        },
+        "33": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "35": {
+          "name": "variable.other.predefined.perl"
+        },
+        "36": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "37": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "38": {
+          "name": "variable.language.special.caret.perl"
+        },
+        "39": {
+          "name": "variable.other.readwrite.global.perl"
+        },
+        "40": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "41": {
+          "name": "variable.other.readwrite.global.array.perl"
+        },
+        "42": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "43": {
+          "name": "variable.other.readwrite.global.hash.perl"
+        },
+        "44": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "45": {
+          "name": "variable.other.readwrite.global.hash.perl"
+        },
+        "46": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "49": {
+          "name": "variable.other.readwrite.global.hash.perl"
+        },
+        "50": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "51": {
+          "name": "variable.other.readwrite.global.array.perl"
+        },
+        "52": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "53": {
+          "name": "variable.other.readwrite.global.array.perl"
+        },
+        "54": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "55": {
+          "name": "variable.other.readwrite.global.perl"
+        },
+        "56": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "57": {
+          "name": "variable.other.readwrite.global.array.perl"
+        },
+        "58": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "59": {
+          "name": "variable.other.readwrite.global.special.perl"
+        },
+        "60": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "61": {
+          "name": "variable.other.readwrite.global.hash.perl"
+        },
+        "62": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "63": {
+          "name": "variable.other.readwrite.global.glob.perl"
+        },
+        "64": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "65": {
+          "name": "variable.other.readwrite.global.glob.perl"
+        },
+        "66": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "67": {
+          "name": "variable.other.readwrite.global.glob.perl"
+        },
+        "68": {
+          "name": "punctuation.definition.variable.perl"
+        },
+        "69": {
+          "name": "entity.name.function.call.perl"
+        },
+        "70": {
+          "name": "punctuation.definition.function.perl"
+        }
+      }
     },
     {
       "include": "#old_package_separator"
@@ -85,145 +287,221 @@
       "include": "#stat_filehandle"
     },
     {
-      "include": "#match_operator"
+      "begin": "(?=[mqsty])\\b(?<!->|::|[$@%&])(?=(?:(?:\\b(?<!->|::|[$@%&])(m)\\s*(')((?>(?!\\k<2>)[^\\\\]|\\\\.)*)(\\k<2>)([a-z]*))|(?:\\b(?<!->|::|[$@%&])(m)(?:\\s+(?=[/!|'\"]))?([^\\s\\w()\\[\\]{}<>])((?>(?!\\k<7>)[^\\\\]|\\\\.)*)(\\k<7>)([a-z]*))|(?:\\b(?<!->|::|[$@%&])(m)\\s*(/))|(?:\\b(?<!->|::|[$@%&])(m)\\s*([!|#%~@]))|(?:\\b(?<!->|::|[$@%&])(m)(?=[,:;])(?<=(?:[=!]~|^)\\s{0,200}\\w{1,2})([,:;]))|(?:\\b(?<!->|::|[$@%&])(m)\\s*(\\{))|(?:\\b(?<!->|::|[$@%&])(m)\\s*(\\[))|(?:\\b(?<!->|::|[$@%&])(m)\\s*(<))|(?:\\b(?<!->|::|[$@%&])(m)\\s*(\\())|(?:\\b(?<!->|::|[$@%&])(qr)\\s*(')((?>(?!\\k<26>)[^\\\\]|\\\\.)*)(\\k<26>)([a-z]*))|(?:\\b(?<!->|::|[$@%&])(qr)(?:\\s+(?=[/!|'\"]))?([^\\s\\w()\\[\\]{}<>])((?>(?!\\k<31>)[^\\\\]|\\\\.)*)(\\k<31>)([a-z]*))|(?:\\b(?<!->|::|[$@%&])(qr)\\s*(/))|(?:\\b(?<!->|::|[$@%&])(qr)\\s*([!|#%~@]))|(?:\\b(?<!->|::|[$@%&])(qr)(?=[,:;])(?<=(?:[=!]~|^)\\s{0,200}\\w{1,2})([,:;]))|(?:\\b(?<!->|::|[$@%&])(qr)\\s*(\\{))|(?:\\b(?<!->|::|[$@%&])(qr)\\s*(\\[))|(?:\\b(?<!->|::|[$@%&])(qr)\\s*(<))|(?:\\b(?<!->|::|[$@%&])(qr)\\s*(\\())|(?:\\b(?<!->|::|[$@%&])(s)(?:\\s+(?=[/!|'\"]))?([^\\s\\w()\\[\\]{}<>])((?>(?!\\k<50>)[^\\\\]|\\\\.)*)(\\k<50>)((?>(?!\\k<50>)[^\\\\]|\\\\.)*)(\\k<50>)([a-z]*e[a-z]*))|(?:\\b(?<!->|::|[$@%&])(s)(?:\\s+(?=[/!|'\"]))?([^\\s\\w()\\[\\]{}<>])((?>(?!\\k<57>)[^\\\\]|\\\\.)*)(\\k<57>)((?>(?!\\k<57>)[^\\\\]|\\\\.)*)(\\k<57>)([a-z]*))|(?:\\b(?<!->|::|[$@%&])(s)(?:\\s*(?=[/!|#%~@])|(?=[,:;])(?<=(?:[=!]~|^)\\s{0,200}\\w{1,2}))(.)((?>(?!\\k<64>)[^\\\\]|\\\\.)*)(\\k<64>))|(?:\\b(?<!->|::|[$@%&])(s)(?:\\s*(?=[/!|#%~@])|(?=[,:;])(?<=(?:[=!]~|^)\\s{0,200}\\w{1,2}))(.))|(?:\\b(?<!->|::|[$@%&])(?=(?:s)\\s*[\\[({<]))|(?:\\b(?<!->|::|[$@%&])(tr|y)(?:\\s+(?=[/!|'\"]))?([^\\s\\w()\\[\\]{}<>])((?>(?!\\k<70>)[^\\\\]|\\\\.)*)(\\k<70>)((?>(?!\\k<70>)[^\\\\]|\\\\.)*)(\\k<70>)([a-z]*))|(?:\\b(?<!->|::|[$@%&])(?=(?:tr|y)\\s*[\\[({<]))))",
+      "end": "(?!\\G)",
+      "patterns": [
+        {
+          "include": "#match_operator"
+        },
+        {
+          "include": "#substitution"
+        },
+        {
+          "include": "#transliteration"
+        }
+      ]
     },
     {
-      "include": "#substitution"
-    },
-    {
-      "include": "#transliteration"
-    },
-    {
-      "include": "#anon_pattern_8"
-    },
-    {
-      "include": "#anon_pattern_9"
-    },
-    {
-      "include": "#anon_pattern_10"
-    },
-    {
-      "include": "#anon_pattern_11"
+      "match": "(?:(?<=\\{)(?:(?:((?<=[$@%&*#]{)\\s*\\w+\\s*(?=}))))|^(?=\\s*+[ABCDEIU])(?:(?:(^\\s*(ADJUST|BEGIN|UNITCHECK|CHECK|INIT|END|DESTROY)\\b)))|(?=-)(?:(?:((?<!\\w)\\-[rwxoRWXOezsfdlpSbctugkTBMAC]\\b)))|(?=[_a-z])(?<![a-zA-Z0-9_])(?:(?:(\\b(sub)(?:\\s+([-a-zA-Z0-9_]+))?\\s*(?:\\([\\$\\@\\*;]*\\))?[^\\w\\{]))|(?:(\\b(__CLASS__|__FILE__|__LINE__|__PACKAGE__|__SUB__)\\b))|(?:((?<!->)\\b(continue|default|die|do|else|elsif|exit|for|foreach|given|goto|if|last|next|redo|return|select|unless|until|wait|when|while|switch|case|require|use|eval)\\b))|(?:(\\b(my|our|local)\\b))|(?:(\\b(and|or|xor|not)\\b))|(?:((?=(?:m)\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))(?:m)))|(?:((?=(?:qr)\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))(?:qr)))|(?:((?=(?:s|tr|y)\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))(?:s|tr|y)))|(?:((?=q[qwx]?\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))q[qwx]?)))|(?=[<=\\-])(?:(?:((<=>|=>|->)))))",
+      "captures": {
+        "1": {
+          "name": "constant.other.bareword.perl"
+        },
+        "2": {
+          "name": "meta.function.perl"
+        },
+        "3": {
+          "name": "entity.name.function.perl"
+        },
+        "4": {
+          "name": "keyword.operator.filetest.perl"
+        },
+        "5": {
+          "name": "meta.function.perl"
+        },
+        "6": {
+          "name": "storage.type.sub.perl"
+        },
+        "7": {
+          "name": "entity.name.function.perl"
+        },
+        "8": {
+          "name": "constant.language.perl"
+        },
+        "10": {
+          "name": "keyword.control.perl"
+        },
+        "12": {
+          "name": "storage.modifier.perl"
+        },
+        "14": {
+          "name": "keyword.operator.logical.perl"
+        },
+        "16": {
+          "name": "string.regexp.find-m.perl punctuation.definition.string.perl support.function.perl"
+        },
+        "17": {
+          "name": "string.regexp.compile.perl punctuation.definition.string.perl support.function.perl"
+        },
+        "18": {
+          "name": "string.regexp.replace.perl punctuation.definition.string.perl support.function.perl"
+        },
+        "19": {
+          "name": "string.quoted.other.q.perl punctuation.definition.string.begin.perl"
+        },
+        "20": {
+          "name": "keyword.operator.comparison.perl"
+        }
+      }
     },
     {
       "include": "#anon_pattern_12"
     },
     {
-      "include": "#anon_pattern_14"
+      "begin": "(?=[_p])(?<![a-zA-Z0-9_])(?=(?:(?:(?<![\\w$@%&*:>-])(package)\\s+([a-zA-Z_][\\w:']*)(?!\\s*=>))|(?:(?<![\\w$@%&*:>-])(package)(?=\\s*(?:#|$)))|(?:\\b(__DATA__|__END__)\\n?)))",
+      "end": "(?!\\G)",
+      "patterns": [
+        {
+          "include": "#anon_pattern_9"
+        },
+        {
+          "include": "#anon_pattern_15"
+        }
+      ]
     },
     {
-      "include": "#anon_pattern_15"
+      "match": "(?=<)(?:(?:((<<)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<)~?\\s*\"[^\"$\\n]*\")(?=(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:((<<)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<)~?\\s*'[^'$\\n]*')(?=(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:((<<)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<)~?\\\\[a-zA-Z_]\\w*)(?=(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:((<<)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<)~?\\s*`[^`\\n]*`)(?=(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:((<<)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<)~?[a-zA-Z_]\\w*)(?=(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n)))",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.string.perl string.unquoted.heredoc.doublequote.perl"
+        },
+        "2": {
+          "name": "punctuation.definition.heredoc.perl"
+        },
+        "3": {
+          "name": "punctuation.definition.string.perl string.unquoted.heredoc.quote.perl"
+        },
+        "4": {
+          "name": "punctuation.definition.heredoc.perl"
+        },
+        "5": {
+          "name": "punctuation.definition.string.perl string.unquoted.heredoc.quote.perl"
+        },
+        "6": {
+          "name": "punctuation.definition.heredoc.perl"
+        },
+        "7": {
+          "name": "punctuation.definition.string.perl string.unquoted.heredoc.backtick.perl"
+        },
+        "8": {
+          "name": "punctuation.definition.heredoc.perl"
+        },
+        "9": {
+          "name": "punctuation.definition.string.perl string.unquoted.heredoc.perl"
+        },
+        "10": {
+          "name": "punctuation.definition.heredoc.perl"
+        }
+      }
     },
     {
-      "include": "#anon_pattern_16"
-    },
-    {
-      "include": "#anon_pattern_17"
-    },
-    {
-      "include": "#anon_pattern_18"
-    },
-    {
-      "include": "#anon_pattern_19"
-    },
-    {
-      "include": "#anon_pattern_20"
-    },
-    {
-      "include": "#heredoc_marker"
-    },
-    {
-      "include": "#heredoc_text"
+      "begin": "(?=\\n\\Z(?<=<<.*\\n))(?=(?:(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*\"(HTML)\"|(HTML))(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*'(HTML)')(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*\"(XML)\"|(XML))(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*'(XML)')(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*\"(CSS)\"|(CSS))(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*'(CSS)')(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*\"(JAVASCRIPT)\"|(JAVASCRIPT))(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*'(JAVASCRIPT)')(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*\"(SQL)\"|(SQL))(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*'(SQL)')(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*\"(POSTSCRIPT)\"|(POSTSCRIPT))(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*'(POSTSCRIPT)')(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*\"([^\"$\\n]*)\"|\\s*`([^`\\n]*)`|([a-zA-Z_]\\w*))(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))|(?:\\n\\Z(?<=<<.*\\n)(?<!(?:^|[^\\w$@%&>:])q[qwx]?\\s*(?:\\((?:[^()\\\\\\n]|\\\\.)*|\\{(?:[^{}\\\\\\n]|\\\\.)*|\\[(?:[^\\[\\]\\\\\\n]|\\\\.)*)<<.*\\n)(?<=^(?:[a-z_]\\w*|(?:\\$#|[^\"'#\\\\\\n]|\\\\.|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*(?:[(\\[.,=>{?:;&|!\\\\]|(?:^|[^\\w\\s)\\]\"'#]|(?:^|[^\\w$@%:])(?:\\w+::)*[a-zA-Z_]\\w*|\\b(?:printf?|say)\\s+\\$[\\w:]+)\\s+|[\\s(.,={?;][a-z_]\\w*|\\b(?:printf?|say)\\s+[A-Z]\\w*))?<<(~?)(?:\\s*'([^'$\\n]*)'|\\\\([a-zA-Z_]\\w*))(?:[\\s;,.)}\\]:?-](?:\\$#|[^\"'#\\\\\\n<]|\\\\.|<[^<\"'#\\\\\\n]|<<(?:=|\\s*[\\d$])|\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')*)?(?:#.*)?\\n))))",
+      "end": "(?!\\G)",
+      "patterns": [
+        {
+          "include": "#heredoc_text"
+        }
+      ]
     },
     {
       "include": "#regex_on_next_line"
     },
     {
-      "include": "#quote_like_on_next_line"
+      "begin": "(?=\\n)(?<=[\\w)\\]\\s])(?=(?:(?:\\n\\Z(?<=[m\\s]\\n)(?<=^[^#]*(?:^|[\\s(,;{=~])(?:m)\\s*\\n))|(?:\\n\\Z(?<=[r\\s]\\n)(?<=^[^#]*(?:^|[\\s(,;{=~])(?:qr)\\s*\\n))|(?:\\n\\Z(?<=[s\\s]\\n)(?<=^[^#]*(?:^|[\\s(,;{=~])(?:s)\\s*\\n))|(?:\\n\\Z(?<=[ry\\s]\\n)(?<=^[^#]*(?:^|[\\s(,;{=~])(?:tr|y)\\s*\\n))|(?:\\n\\Z(?<=[q\\s]\\n)(?<=^[^#]*(?:^|[\\s(,;{=~])(?:qq)\\s*\\n))|(?:\\n\\Z(?<=[x\\s]\\n)(?<=^[^#]*(?:^|[\\s(,;{=~])(?:qx)\\s*\\n))|(?:\\n\\Z(?<=[qw\\s]\\n)(?<=^[^#]*(?:^|[\\s(,;{=~])(?:q|qw)\\s*\\n))|(?:\\n\\Z(?<=[\\w)\\]]\\n)(?<=^(?:[^#=][^#]*)?[\\w)\\]]\\n))))",
+      "end": "(?!\\G)",
+      "patterns": [
+        {
+          "include": "#quote_like_on_next_line"
+        },
+        {
+          "include": "#division_on_next_line"
+        }
+      ]
     },
     {
-      "include": "#division_on_next_line"
-    },
-    {
-      "include": "#anon_pattern_21"
-    },
-    {
-      "include": "#anon_pattern_22"
-    },
-    {
-      "include": "#anon_pattern_23"
-    },
-    {
-      "include": "#anon_pattern_24"
-    },
-    {
-      "include": "#anon_pattern_25"
-    },
-    {
-      "include": "#anon_pattern_26"
-    },
-    {
-      "include": "#anon_pattern_27"
-    },
-    {
-      "include": "#anon_pattern_28"
-    },
-    {
-      "include": "#anon_pattern_29"
-    },
-    {
-      "include": "#anon_pattern_30"
-    },
-    {
-      "include": "#anon_pattern_31"
-    },
-    {
-      "include": "#anon_pattern_32"
-    },
-    {
-      "include": "#anon_pattern_33"
-    },
-    {
-      "include": "#anon_pattern_34"
-    },
-    {
-      "include": "#anon_pattern_35"
-    },
-    {
-      "include": "#anon_pattern_36"
-    },
-    {
-      "include": "#anon_pattern_37"
-    },
-    {
-      "include": "#anon_pattern_38"
-    },
-    {
-      "include": "#anon_pattern_39"
-    },
-    {
-      "include": "#anon_pattern_40"
-    },
-    {
-      "include": "#anon_pattern_41"
-    },
-    {
-      "include": "#anon_pattern_42"
-    },
-    {
-      "include": "#anon_pattern_43"
-    },
-    {
-      "include": "#anon_pattern_44"
-    },
-    {
-      "include": "#anon_pattern_45"
+      "begin": "(?=<)(?=(?:(?:(((<<) *\"HTML\"))(.*)\\n?)|(?:(((<<) *\"XML\"))(.*)\\n?)|(?:(((<<) *\"CSS\"))(.*)\\n?)|(?:(((<<) *\"JAVASCRIPT\"))(.*)\\n?)|(?:(((<<) *\"SQL\"))(.*)\\n?)|(?:(((<<) *\"POSTSCRIPT\"))(.*)\\n?)|(?:(((<<) *\"([^\"]*)\"))(.*)\\n?)|(?:(((<<) *'HTML'))(.*)\\n?)|(?:(((<<) *'XML'))(.*)\\n?)|(?:(((<<) *'CSS'))(.*)\\n?)|(?:(((<<) *'JAVASCRIPT'))(.*)\\n?)|(?:(((<<) *'SQL'))(.*)\\n?)|(?:(((<<) *'POSTSCRIPT'))(.*)\\n?)|(?:(((<<) *'([^']*)'))(.*)\\n?)|(?:(((<<)\\\\([a-zA-Z_]\\w*)))(.*)\\n?)|(?:(((<<) *`([^`]*)`))(.*)\\n?)|(?:(((<<) *HTML\\b))(.*)\\n?)|(?:(((<<) *XML\\b))(.*)\\n?)|(?:(((<<) *JAVASCRIPT\\b))(.*)\\n?)|(?:(((<<) *SQL\\b))(.*)\\n?)|(?:(((<<) *POSTSCRIPT\\b))(.*)\\n?)|(?:(?=<<)(?<![\\w)\\]}])(?:(?<!(?:\\$[\\w:]+|\\b\\d[\\w.]*|[)\\]])\\s+)|(?<=\\b(?:printf?|say)\\s+\\$[\\w:]+\\s+))(((<<)([a-zA-Z_]\\w*)))(.*)\\n?)))",
+      "end": "(?!\\G)",
+      "patterns": [
+        {
+          "include": "#anon_pattern_21"
+        },
+        {
+          "include": "#anon_pattern_22"
+        },
+        {
+          "include": "#anon_pattern_23"
+        },
+        {
+          "include": "#anon_pattern_24"
+        },
+        {
+          "include": "#anon_pattern_25"
+        },
+        {
+          "include": "#anon_pattern_26"
+        },
+        {
+          "include": "#anon_pattern_27"
+        },
+        {
+          "include": "#anon_pattern_28"
+        },
+        {
+          "include": "#anon_pattern_29"
+        },
+        {
+          "include": "#anon_pattern_30"
+        },
+        {
+          "include": "#anon_pattern_31"
+        },
+        {
+          "include": "#anon_pattern_32"
+        },
+        {
+          "include": "#anon_pattern_33"
+        },
+        {
+          "include": "#anon_pattern_34"
+        },
+        {
+          "include": "#anon_pattern_35"
+        },
+        {
+          "include": "#anon_pattern_36"
+        },
+        {
+          "include": "#anon_pattern_37"
+        },
+        {
+          "include": "#anon_pattern_38"
+        },
+        {
+          "include": "#anon_pattern_39"
+        },
+        {
+          "include": "#anon_pattern_40"
+        },
+        {
+          "include": "#anon_pattern_41"
+        },
+        {
+          "include": "#anon_pattern_42"
+        }
+      ]
     },
     {
       "include": "#anon_pattern_46"
-    },
-    {
-      "include": "#anon_pattern_47"
     },
     {
       "include": "#anon_pattern_48"
@@ -232,40 +510,58 @@
       "include": "#anon_pattern_49"
     },
     {
-      "include": "#anon_pattern_50"
-    },
-    {
-      "include": "#anon_pattern_51"
-    },
-    {
-      "include": "#anon_pattern_52"
-    },
-    {
-      "include": "#anon_pattern_53"
-    },
-    {
-      "include": "#anon_pattern_54"
-    },
-    {
-      "include": "#anon_pattern_55"
-    },
-    {
-      "include": "#anon_pattern_56"
-    },
-    {
-      "include": "#anon_pattern_57"
-    },
-    {
-      "include": "#anon_pattern_58"
-    },
-    {
-      "include": "#anon_pattern_59"
-    },
-    {
-      "include": "#anon_pattern_60"
-    },
-    {
-      "include": "#anon_pattern_61"
+      "begin": "(?=q)(?=(?:(?:\\bqq\\s*([^\\(\\{\\[\\<\\w\\s]))|(?:\\bqx\\s*([^'\\(\\{\\[\\<\\w\\s]))|(?:\\bqx\\s*')|(?:(?<!->)\\bqw?\\s*([^\\(\\{\\[\\<\\w\\s]))|(?:(?<!->)\\bqq\\s*\\()|(?:\\bqq\\s*\\{)|(?:\\bqq\\s*\\[)|(?:\\bqq\\s*\\<)|(?:(?<!->)\\bqx\\s*\\()|(?:\\bqx\\s*\\{)|(?:\\bqx\\s*\\[)|(?:\\bqx\\s*\\<)|(?:(?<!->)\\bqw?\\s*\\()|(?:\\bqw?\\s*\\{)|(?:\\bqw?\\s*\\[)|(?:\\bqw?\\s*\\<)))",
+      "end": "(?!\\G)",
+      "patterns": [
+        {
+          "include": "#anon_pattern_43"
+        },
+        {
+          "include": "#anon_pattern_44"
+        },
+        {
+          "include": "#anon_pattern_45"
+        },
+        {
+          "include": "#anon_pattern_47"
+        },
+        {
+          "include": "#anon_pattern_50"
+        },
+        {
+          "include": "#anon_pattern_51"
+        },
+        {
+          "include": "#anon_pattern_52"
+        },
+        {
+          "include": "#anon_pattern_53"
+        },
+        {
+          "include": "#anon_pattern_54"
+        },
+        {
+          "include": "#anon_pattern_55"
+        },
+        {
+          "include": "#anon_pattern_56"
+        },
+        {
+          "include": "#anon_pattern_57"
+        },
+        {
+          "include": "#anon_pattern_58"
+        },
+        {
+          "include": "#anon_pattern_59"
+        },
+        {
+          "include": "#anon_pattern_60"
+        },
+        {
+          "include": "#anon_pattern_61"
+        }
+      ]
     },
     {
       "include": "#anon_pattern_62"
@@ -336,7 +632,7 @@
       "name": "meta.function.perl"
     },
     "anon_pattern_12": {
-      "begin": "^(?=(\\t| {4}))",
+      "begin": "(?=[\\t ])^(?=(\\t| {4}))",
       "end": "(?=[^\\t\\s])",
       "name": "meta.leading-tabs",
       "patterns": [
@@ -1751,7 +2047,7 @@
       ]
     },
     "block_comment": {
-      "begin": "(?:^(?==[a-zA-Z]+))",
+      "begin": "(?:(?==)^(?==[a-zA-Z]+))",
       "end": "^(?:=cut\\b.*$)",
       "beginCaptures": {
       },
@@ -2076,7 +2372,7 @@
       ]
     },
     "function_call": {
-      "begin": "((?!\\b(?:qq|qw|q|m|qr|s|tr|y)\\b)(?<![a-zA-Z0-9_])(?:[a-zA-Z_][a-zA-Z0-9_]*)(?![a-zA-Z0-9_]))(?:(?>\\s+)+?|\\b|(?<=\\W)|(?=\\W)|\\A|\\Z)(\\()",
+      "begin": "(?=[a-zA-Z_])((?!\\b(?:qq|qw|q|m|qr|s|tr|y)\\b)(?<![a-zA-Z0-9_])(?:[a-zA-Z_][a-zA-Z0-9_]*)(?![a-zA-Z0-9_]))(?:(?>\\s+)+?|\\b|(?<=\\W)|(?=\\W)|\\A|\\Z)(\\()",
       "end": "\\)",
       "beginCaptures": {
         "1": {
@@ -3693,16 +3989,8 @@
         }
       ]
     },
-    "newer_keywords": {
+    "newer_keyword_statements": {
       "patterns": [
-        {
-          "match": "(?<![a-zA-Z0-9_:$@%&])(?:(?:try|catch|finally|defer)(?=\\s*(?:\\{|$))|catch(?=\\s*\\(.*\\)\\s*(?:\\{|$)))",
-          "name": "keyword.control.perl"
-        },
-        {
-          "match": "(?<![a-zA-Z0-9_:$@%&])(?:(?:any|all)(?=\\s*\\{))",
-          "name": "support.function.perl"
-        },
         {
           "begin": "(?<![a-zA-Z0-9_:$@%&])(class|role)(?:\\s+)([a-zA-Z_]\\w*(?:::\\w+)*)(?=\\s*(?:[;{]|:(?!:)|$)|\\s+v?\\d)",
           "end": "(?:(?=[;{])|$)",
@@ -3759,6 +4047,18 @@
               "include": "$self"
             }
           ]
+        }
+      ]
+    },
+    "newer_keywords": {
+      "patterns": [
+        {
+          "match": "(?<![a-zA-Z0-9_:$@%&])(?:(?:try|catch|finally|defer)(?=\\s*(?:\\{|$))|catch(?=\\s*\\(.*\\)\\s*(?:\\{|$)))",
+          "name": "keyword.control.perl"
+        },
+        {
+          "match": "(?<![a-zA-Z0-9_:$@%&])(?:(?:any|all)(?=\\s*\\{))",
+          "name": "support.function.perl"
         },
         {
           "match": "(?<=[\\s)\\]}])isa(?=\\s+[a-zA-Z_$(:])",
@@ -3777,11 +4077,11 @@
           ]
         },
         {
-          "match": "(?=[v\\d])(?<![\\w$@%&>:.])(?:v\\d+(?:\\.\\d[\\d_]*)+|\\d+(?:\\.\\d[\\d_]*){2,})(?![\\w.])",
+          "match": "(?=[v0-9])(?<![\\w$@%&>:.])(?:v\\d+(?:\\.\\d[\\d_]*)+|\\d+(?:\\.\\d[\\d_]*){2,})(?![\\w.])",
           "name": "constant.numeric.version.perl"
         },
         {
-          "match": "(?<!\\w)(?:(?:(?<!\\.)\\.)?\\d)(?:(?:(?:[0-9a-zA-Z_]|\\.(?!\\.)|_)|(?:(?<=[eEpP])[+-]))*)",
+          "match": "(?=[.0-9])(?<!\\w)(?:(?:(?<!\\.)\\.)?\\d)(?:(?:(?:[0-9a-zA-Z_]|\\.(?!\\.)|_)|(?:(?<=[eEpP])[+-]))*)",
           "captures": {
             "0": {
               "patterns": [
@@ -4043,6 +4343,26 @@
       "patterns": [
         {
           "match": "(?<![\\w$@%&*:'])(?:[A-Z]\\w*(?:(?:::|')\\w+)*'[a-zA-Z_]\\w*|isn't(?!\\w))"
+        }
+      ]
+    },
+    "operator_alone": {
+      "patterns": [
+        {
+          "match": "(?=(?:m)\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))(?:m)",
+          "name": "string.regexp.find-m.perl punctuation.definition.string.perl support.function.perl"
+        },
+        {
+          "match": "(?=(?:qr)\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))(?:qr)",
+          "name": "string.regexp.compile.perl punctuation.definition.string.perl support.function.perl"
+        },
+        {
+          "match": "(?=(?:s|tr|y)\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))(?:s|tr|y)",
+          "name": "string.regexp.replace.perl punctuation.definition.string.perl support.function.perl"
+        },
+        {
+          "match": "(?=q[qwx]?\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))q[qwx]?",
+          "name": "string.quoted.other.q.perl punctuation.definition.string.begin.perl"
         }
       ]
     },
@@ -4521,22 +4841,6 @@
     },
     "quote_like_on_next_line": {
       "patterns": [
-        {
-          "match": "(?=(?:m)\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))(?:m)",
-          "name": "string.regexp.find-m.perl punctuation.definition.string.perl support.function.perl"
-        },
-        {
-          "match": "(?=(?:qr)\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))(?:qr)",
-          "name": "string.regexp.compile.perl punctuation.definition.string.perl support.function.perl"
-        },
-        {
-          "match": "(?=(?:s|tr|y)\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))(?:s|tr|y)",
-          "name": "string.regexp.replace.perl punctuation.definition.string.perl support.function.perl"
-        },
-        {
-          "match": "(?=q[qwx]?\\s*$)(?<=^[^#]*(?:^|[\\s(,;{=~]))q[qwx]?",
-          "name": "string.quoted.other.q.perl punctuation.definition.string.begin.perl"
-        },
         {
           "begin": "\\n\\Z(?<=[m\\s]\\n)(?<=^[^#]*(?:^|[\\s(,;{=~])(?:m)\\s*\\n)",
           "end": "^(?!\\s*[\\[({<])|(?<=\\S)",
